@@ -6,7 +6,7 @@ This repo documents the 18589 FTC Robotics team's coding journey. There are thre
 
 # Nebula
 
-Image 
+<img width="1600" height="1200" alt="Nebula" src="https://github.com/user-attachments/assets/e669a276-2ba3-40f0-b49a-9a35937f6c6d" />
 
 Image Description 
 
@@ -23,9 +23,9 @@ Image Description
 Block  Code 
 
 Java Code
-The main code of Nebula II is coded in java for the reason AI (like Claude and Anigravity) can code easier with that laungauge isntead on a  low level lanhuage that humans can understand withc is blocks.
+The main code of Nebula II is coded in Java because AI (like Claude and Anigravity) can code more easily with that laungauge isntead on a  low-level language that humans can understand withc is blocks.
 
 
-TeleOp_V1_Daniel TO TeleOp_V85_Daniel is a TeleOp code made my Daniel LASTNAME and Claude. these codes have three different versions: Driver Centric, Field Centric, and Normal. Driver Centric is when your drive the robot in your view.
+TeleOp_V1_Daniel TO TeleOp_V85_Daniel is a TeleOp code made by Daniel LASTNAME and Claude. These codes have three different versions: Driver Centric, Field Centric, and Normal. Driver Centric is when you drive the robot in your view.
 
 TeleOp_Limelight_V1_Daniel TO Current 
