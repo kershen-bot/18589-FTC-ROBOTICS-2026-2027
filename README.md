@@ -16,7 +16,7 @@ Java Code
 
 # Nebula II
 
-Image
+<img width="1600" height="1066" alt="WhatsApp Image 2026-12-06 at 12 27 07 (8)" src="https://github.com/user-attachments/assets/5ed8c2be-8a6b-4ff1-9f71-1e1761e59fd5" />
 
 Image Description 
 
