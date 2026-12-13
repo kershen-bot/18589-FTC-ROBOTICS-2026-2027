@@ -1,0 +1,243 @@
+// TeleOp_V83_Daniel - rewritten from scratch 2026-12-05. The Driver Hub's first line must say "TeleOp_Final v6:00".
+// CONTROLLER 1 (PlayStation): left stick drive, right stick turn, Share = reset field-centric, Cross = slow
+//   L2 = intake + ramp + 2 feed servos     Square = intake/feeders OUT        L1 = ramp     Circle = ramp reverse
+//   R2 = flywheel (power shown on screen)   D-pad up/down HOLD = angle   D-pad left/right = flywheel power -/+ 5%
+// CONTROLLER 2 (Xbox): L2 / X / LB / B / D-pad = same as controller 1, right stick X = lazy susan, A = sign switch (press: down, press again: up)
+package org.firstinspires.ftc.teamcode;
+
+import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.BRAKE;
+import static com.qualcomm.robotcore.hardware.DcMotor.ZeroPowerBehavior.FLOAT;
+import static com.qualcomm.robotcore.hardware.DcMotorSimple.Direction.FORWARD;
+import static com.qualcomm.robotcore.hardware.DcMotorSimple.Direction.REVERSE;
+
+import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.CRServo;
+import com.qualcomm.robotcore.hardware.CRServoImplEx;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
+import com.qualcomm.robotcore.hardware.IMU;
+import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.hardware.VoltageSensor;
+import com.qualcomm.robotcore.util.Range;
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@TeleOp(name = "V83_L1_Feed", group = "StarterBot")
+public class TeleOp_V83_Daniel extends OpMode {
+    static final String VERSION = "V83_L1_Feed";
+
+    // ===== NAMES (must match Configure Robot) =====
+    static final String LF = "left_front_drive", RF = "right_front_drive", LB = "left_back_drive", RB = "right_back_drive";
+    static final String INTAKE = "intake", RAMP = "ramp", LAUNCHER = "launcher";
+    static final String FEED_L = "left_intake_servo", FEED_R = "right_intake_servo"; // 2 servos: ramp -> launcher
+    static final String ANGLE = "feed_servo_1";      // launch-angle piece (named feed_servo_1 in the config)
+    static final String SUSAN = "lazy_susan_right";  // lazy susan: RIGHT servo only
+    static final String SIGN = "celtics";
+
+    // ===== DIRECTIONS (flip if something runs backwards) =====
+    static final DcMotorSimple.Direction LF_DIR = REVERSE, LB_DIR = REVERSE, RF_DIR = FORWARD, RB_DIR = FORWARD;
+    static final DcMotorSimple.Direction INTAKE_DIR = FORWARD, RAMP_DIR = REVERSE, LAUNCHER_DIR = REVERSE;
+    static final boolean FEED_LEFT_REVERSED = false, FEED_RIGHT_REVERSED = true; // both flipped from before. If the 2 servos fight, flip ONE. // the 2 feed servos FIGHT each other? set false
+    static final boolean ANGLE_REVERSED = false;     // D-pad UP moves the angle DOWN? set true
+    static final boolean SUSAN_REVERSED = false;     // stick right turns it left? set true
+
+    // ===== SPEEDS / POSITIONS (tune here) =====
+    static final double INTAKE_POWER = 0.6, RAMP_POWER = 1.0, FEED_POWER = 1.0;
+    static final double LAUNCHER_START_POWER = 1.0, LAUNCHER_STEP = 0.05;
+    static final double ANGLE_POWER = 1.0;   // continuous servo speed while D-pad up/down is held
+    static final double SUSAN_POWER = 0.3;
+    static final double SIGN_DOWN = 0.0, SIGN_UP = 0.8, SIGN_SPEED = 0.5;   // sign positions (starts UP; A toggles down/up)
+    static final double TICKS_PER_REV = 28.0;
+    static final double DEADZONE = 0.25, TURN_DEADZONE = 0.10, STRAIGHT_SNAP = 0.35, TURN_SCALE = 0.9, SLOW = 0.4, TRIGGER = 0.1;
+    static final RevHubOrientationOnRobot.LogoFacingDirection HUB_LOGO = RevHubOrientationOnRobot.LogoFacingDirection.UP;
+    static final RevHubOrientationOnRobot.UsbFacingDirection HUB_USB = RevHubOrientationOnRobot.UsbFacingDirection.FORWARD;
+
+    private DcMotorEx lf, rf, lb, rb, intake, ramp, launcher;
+    private CRServo feedL, feedR, susan, angleCr;
+    private Servo sign;
+    private IMU imu;
+    private final List<String> missing = new ArrayList<>();
+    private double launcherPower = LAUNCHER_START_POWER, signPos = SIGN_UP, peakWatts = 0;
+    private boolean fieldCentric = false;   // robot-centric until Share is pressed
+    private boolean leftWas, rightWas, angleMoving, aWas, signDown;
+    private long lastNs = System.nanoTime();
+
+    @Override
+    public void init() {
+        try {
+            imu = hardwareMap.get(IMU.class, "imu");
+            imu.initialize(new IMU.Parameters(new RevHubOrientationOnRobot(HUB_LOGO, HUB_USB)));
+            imu.resetYaw();
+        } catch (Exception e) { imu = null; missing.add("imu"); }
+        lf = motor(LF, LF_DIR, BRAKE);
+        rf = motor(RF, RF_DIR, BRAKE);
+        lb = motor(LB, LB_DIR, BRAKE);
+        rb = motor(RB, RB_DIR, BRAKE);
+        intake = motor(INTAKE, INTAKE_DIR, BRAKE);
+        ramp = motor(RAMP, RAMP_DIR, BRAKE);
+        launcher = motor(LAUNCHER, LAUNCHER_DIR, FLOAT);
+        feedL = find(CRServo.class, FEED_L);
+        feedR = find(CRServo.class, FEED_R);
+        if (feedL != null && FEED_LEFT_REVERSED) feedL.setDirection(REVERSE);
+        if (feedR != null && FEED_RIGHT_REVERSED) feedR.setDirection(REVERSE);
+        susan = find(CRServo.class, SUSAN);
+        if (susan != null && SUSAN_REVERSED) susan.setDirection(REVERSE);
+        angleCr = find(CRServo.class, ANGLE);   // continuous: NO positions, only speed. 0 = stopped.
+        if (angleCr != null && ANGLE_REVERSED) angleCr.setDirection(REVERSE);
+        sign = find(Servo.class, SIGN);   // the sign is the ONE positional servo
+        if (sign != null) sign.setPosition(signPos);
+        idle(angleCr);
+        cr(feedL, 0); cr(feedR, 0); cr(susan, 0);
+        telemetry.addLine(VERSION);
+        if (!missing.isEmpty()) telemetry.addData("NOT IN CONFIG", missing.toString());
+    }
+
+    @Override
+    public void start() { lastNs = System.nanoTime(); }
+
+    @Override
+    public void loop() {
+        long now = System.nanoTime();
+        double dt = Math.min((now - lastNs) / 1e9, 0.1);
+        lastNs = now;
+        telemetry.addLine(VERSION);
+        if (!missing.isEmpty()) telemetry.addData("NOT IN CONFIG", missing.toString());
+
+        // ----- DRIVE (controller 1) -----
+        double scale = gamepad1.a ? SLOW : 1.0;
+        double fy = -dz(gamepad1.left_stick_y, DEADZONE), sx = dz(gamepad1.left_stick_x, DEADZONE);
+        if (Math.abs(fy) > 0.3 && Math.abs(sx) < STRAIGHT_SNAP) sx = 0;
+        if (gamepad1.back) { peakWatts = 0; if (imu != null) imu.resetYaw(); fieldCentric = true; }   // Share = set front AND switch field-centric ON
+        if (imu != null && fieldCentric) {
+            double h = imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS);
+            double x2 = sx * Math.cos(-h) - fy * Math.sin(-h);
+            double y2 = sx * Math.sin(-h) + fy * Math.cos(-h);
+            sx = x2; fy = y2;
+        }
+        double rx = dz(gamepad1.right_stick_x, TURN_DEADZONE);
+        double t = (0.5 * rx + 0.5 * Math.signum(rx) * rx * rx) * TURN_SCALE * scale;
+        drive(fy * scale * (1.0 - 0.4 * Math.abs(t)), sx * scale, t);
+
+        // ----- INTAKE + 2 FEED SERVOS + RAMP: L2 runs all; Square/X out (either controller) -----
+        boolean in = gamepad1.left_trigger > TRIGGER || gamepad2.left_trigger > TRIGGER;  // L2 = intake + ramp ONLY
+        boolean out = gamepad1.x || gamepad2.x;                                        // Square / X = intake + feed servos OUT
+        double ip = out ? -1 : (in ? 1 : 0);
+        pw(intake, ip * INTAKE_POWER);
+        boolean feedBtn = gamepad1.left_bumper || gamepad2.left_bumper;   // L1 / LB = the 2 feed servos (into the turret)
+        double fp = out ? -1 : (feedBtn ? 1 : 0);
+        cr(feedL, fp * FEED_POWER);
+        cr(feedR, fp * FEED_POWER);
+
+        // ----- RAMP: L1 forward, Circle/B reverse (either controller) -----
+        double rp = (gamepad1.b || gamepad2.b) ? -1 : ((in && !out) ? 1 : 0);   // L2 runs the ramp (with the intake)
+        pw(ramp, rp * RAMP_POWER);
+
+        // ----- FLYWHEEL: R2 on controller 1. D-pad left/right = power -/+ 5% (either controller) -----
+        boolean l = gamepad1.dpad_left || gamepad2.dpad_left, r = gamepad1.dpad_right || gamepad2.dpad_right;
+        if (r && !rightWas) launcherPower = Range.clip(launcherPower + LAUNCHER_STEP, 0.3, 1.0);
+        if (l && !leftWas) launcherPower = Range.clip(launcherPower - LAUNCHER_STEP, 0.3, 1.0);
+        leftWas = l; rightWas = r;
+        boolean fire = gamepad1.right_trigger > TRIGGER || gamepad2.right_trigger > TRIGGER;
+        pw(launcher, fire ? launcherPower : 0);
+        double rpm = launcher == null ? 0 : Math.abs(launcher.getVelocity()) * 60.0 / TICKS_PER_REV;
+
+        // ----- ANGLE: hold D-pad up/down (either controller), moves slowly -----
+        boolean up = gamepad1.dpad_up || gamepad2.dpad_up, down = gamepad1.dpad_down || gamepad2.dpad_down;
+        double ap = ((up ? 1 : 0) - (down ? 1 : 0)) * ANGLE_POWER;   // hold = moves slowly, let go = stops
+        hold(angleCr, ap);   // signal is fully OFF unless D-pad is held
+
+        // ----- LAZY SUSAN: controller 2 right stick X -----
+        double s2 = gamepad2.right_stick_x;
+        cr(susan, Math.abs(s2) > 0.15 ? s2 * SUSAN_POWER : 0);
+
+        // ----- SIGN: controller 2 A held = up, let go = down (slow) -----
+        if (gamepad2.a && !aWas) signDown = !signDown;   // A = switch: press once = down, press again = up
+        aWas = gamepad2.a;
+        double goal = signDown ? SIGN_DOWN : SIGN_UP;
+        signPos += Range.clip(goal - signPos, -SIGN_SPEED * dt, SIGN_SPEED * dt);
+        if (sign != null) sign.setPosition(signPos);   // A up, Y down, release = stop
+
+        // ----- SCREEN -----
+        telemetry.addData("Driving", fieldCentric ? "FIELD-centric" : "ROBOT-centric (press Share to switch)");
+        telemetry.addData("Flywheel (R2)", "%s  power %.0f%%  %.0f RPM", fire ? "ON" : "off", launcherPower * 100, rpm);
+        telemetry.addData("Angle (D-pad up/down)", "%.2f", ap);
+        telemetry.addData("Intake+feed / ramp", "%.0f / %.0f", ip, rp);
+        telemetry.addData("Lazy susan (pad 2 stick)", "%.2f  (stays 0.00 = pad 2 not assigned: Start+B)", s2);
+        double volts = 0;
+        for (VoltageSensor vs : hardwareMap.voltageSensor) volts = Math.max(volts, vs.getVoltage());
+        double amps = 0;
+        for (DcMotorEx m : new DcMotorEx[]{lf, rf, lb, rb, intake, ramp, launcher}) if (m != null) amps += m.getCurrent(CurrentUnit.AMPS);
+        peakWatts = Math.max(peakWatts, amps * volts);
+        telemetry.addData("POWER now / PEAK", "%.0f W / %.0f W  (Share resets)", amps * volts, peakWatts);
+        telemetry.addData("Battery", "%.1f V", volts);
+        // ----- CONTROLS (scroll down on the Driver Hub) -----
+        telemetry.addLine("==== CONTROLS: PAD 1 (PlayStation) ====");
+        telemetry.addLine("L stick drive | R stick X turn | Share = field-centric ON | Cross = slow");
+        telemetry.addLine("L2 = intake + ramp | L1 = 2 feed servos | Square = intake + feed servos OUT");
+        telemetry.addLine("Circle = ramp reverse | R2 = flywheel");
+        telemetry.addLine("D-pad up/down (hold) = angle flap | D-pad left/right = flywheel power -/+ 5%");
+        telemetry.addLine("==== PAD 2 (Xbox) ====");
+        telemetry.addLine("L trigger / LB / X / B / D-pad / R trigger = same as pad 1");
+        telemetry.addLine("R stick X = lazy susan | A = sign down/up switch");
+    }
+
+    @Override
+    public void stop() {
+        drive(0, 0, 0);
+        pw(intake, 0); pw(ramp, 0); pw(launcher, 0);
+        cr(feedL, 0); cr(feedR, 0); cr(susan, 0); idle(angleCr);
+    }
+
+    // ===== helpers =====
+    private void drive(double forward, double strafe, double rotate) {
+        double a = forward + strafe + rotate, b = forward - strafe - rotate;
+        double c = forward - strafe + rotate, d = forward + strafe - rotate;
+        double max = Math.max(1.0, Math.max(Math.max(Math.abs(a), Math.abs(b)), Math.max(Math.abs(c), Math.abs(d))));
+        pw(lf, a / max); pw(rf, b / max); pw(lb, c / max); pw(rb, d / max);
+    }
+
+    private static double dz(double v, double z) {
+        double a = Math.abs(v);
+        return a < z ? 0 : Math.signum(v) * (a - z) / (1 - z);
+    }
+
+    private static void pw(DcMotor m, double p) { if (m != null) m.setPower(p); }
+
+    // Angle + sign: when idle the servo signal is switched OFF, so it cannot creep.
+    private static void idle(CRServo s) {
+        if (s == null) return;
+        s.setPower(0);
+        if (s instanceof CRServoImplEx) ((CRServoImplEx) s).setPwmDisable();
+    }
+
+    private static void hold(CRServo s, double p) {
+        if (s == null) return;
+        if (p == 0) { idle(s); return; }
+        if (s instanceof CRServoImplEx) ((CRServoImplEx) s).setPwmEnable();
+        s.setPower(p);
+    }
+
+    private static void cr(CRServo s, double p) { if (s != null) s.setPower(p); }
+
+    private DcMotorEx motor(String name, DcMotorSimple.Direction d, DcMotor.ZeroPowerBehavior z) {
+        DcMotorEx m = find(DcMotorEx.class, name);
+        if (m != null) { m.setDirection(d); m.setZeroPowerBehavior(z); m.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER); }
+        return m;
+    }
+
+    private <T> T find(Class<T> type, String name) {
+        if (name == null || name.isEmpty()) return null;
+        try {
+            T d = hardwareMap.tryGet(type, name);
+            if (d != null) return d;
+        } catch (Exception ignored) { }
+        missing.add(name);
+        return null;
+    }
+}
