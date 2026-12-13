@@ -1,0 +1,502 @@
+<xml xmlns="https://developers.google.com/blockly/xml">
+<variables>
+<variable id="`i!Y1c$vC#iw|N82Y6SF">FLT</variable>
+<variable id="RUvpa+|eIT$hXtC{[i$y">BRT</variable>
+<variable id="kvLplY1_9?N._I=RT?L^">FRT</variable>
+<variable id="=,1WiDu:1Qpn7O|+-TZt">BLT</variable>
+<variable id="p(BbwL3:kG=CDv+$1=I/">speed</variable>
+<variable id="dg:5AI.KbPFs]oGPHZg5">FL pos</variable>
+<variable id="%-%z$qbden%6Gn8xqZS@">BL pos</variable>
+<variable id="BrD`NEY2nDK*zf/:-$%3">BR pos</variable>
+<variable id="vJv}1BOg.%XQL3vWRuaX">FR pos</variable>
+</variables>
+<block type="procedures_defnoreturn" id="r?ix)}q.8$uY43y%VQQP" x="342" y="761">
+<field name="NAME">encoder init</field>
+<comment pinned="false" h="80" w="160">Describe this function...</comment>
+<statement name="STACK">
+<block type="dcMotor_setDualProperty_RunMode" id="?(9-TyCD4ABvQU%(am}`">
+<field name="PROP">Mode</field>
+<field name="IDENTIFIER1">BLAsDcMotor</field>
+<field name="IDENTIFIER2">BRAsDcMotor</field>
+<data>{"IDENTIFIER1":"BL","IDENTIFIER2":"BR"}</data>
+<value name="VALUE1">
+<shadow type="dcMotor_typedEnum_runMode" id="?p;u`;k2#xzua[3*#D5(">
+<field name="RUN_MODE">RUN_USING_ENCODER</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="dcMotor_typedEnum_runMode" id="^O.2q2$c_=y_{bLq)BQ/">
+<field name="RUN_MODE">RUN_USING_ENCODER</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_RunMode" id="zLi^:5x`a4.cioosU=e5">
+<field name="PROP">Mode</field>
+<field name="IDENTIFIER1">FLAsDcMotor</field>
+<field name="IDENTIFIER2">FRAsDcMotor</field>
+<data>{"IDENTIFIER1":"FL","IDENTIFIER2":"FR"}</data>
+<value name="VALUE1">
+<shadow type="dcMotor_typedEnum_runMode" id="`eH$-x;j:Ee~P-#6dwS_">
+<field name="RUN_MODE">RUN_USING_ENCODER</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="dcMotor_typedEnum_runMode" id="u.6~#q=*mEN5XzO]EEGh">
+<field name="RUN_MODE">RUN_USING_ENCODER</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_RunMode" id="n6OD+;f`*Ilyv%v~,:F~">
+<field name="PROP">Mode</field>
+<field name="IDENTIFIER1">BLAsDcMotor</field>
+<field name="IDENTIFIER2">BRAsDcMotor</field>
+<data>{"IDENTIFIER1":"BL","IDENTIFIER2":"BR"}</data>
+<value name="VALUE1">
+<shadow type="dcMotor_typedEnum_runMode" id="?AQPfdJ#N+BW]z+Q4=jm">
+<field name="RUN_MODE">STOP_AND_RESET_ENCODER</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="dcMotor_typedEnum_runMode" id="tFgyMxQqTX@E[80X}WL:">
+<field name="RUN_MODE">STOP_AND_RESET_ENCODER</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_RunMode" id="A/o$U-*axdH8Xb9}8YLV">
+<field name="PROP">Mode</field>
+<field name="IDENTIFIER1">FLAsDcMotor</field>
+<field name="IDENTIFIER2">FRAsDcMotor</field>
+<data>{"IDENTIFIER1":"FL","IDENTIFIER2":"FR"}</data>
+<value name="VALUE1">
+<shadow type="dcMotor_typedEnum_runMode" id="I#gwejTMXhXi`-3]#AnR">
+<field name="RUN_MODE">STOP_AND_RESET_ENCODER</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="dcMotor_typedEnum_runMode" id="Z{35}eJc.JimAdyQH*nT">
+<field name="RUN_MODE">STOP_AND_RESET_ENCODER</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_ZeroPowerBehavior" id="Vgb*D7bI/~h;.H(*F/=T">
+<field name="PROP">ZeroPowerBehavior</field>
+<field name="IDENTIFIER1">BLAsDcMotor</field>
+<field name="IDENTIFIER2">BRAsDcMotor</field>
+<data>{"IDENTIFIER1":"BL","IDENTIFIER2":"BR"}</data>
+<value name="VALUE1">
+<shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="`y=$%c~80lz{Nc^P#I@)">
+<field name="ZERO_POWER_BEHAVIOR">BRAKE</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="cA9{l^xeB#Wj]Hn`n^:k">
+<field name="ZERO_POWER_BEHAVIOR">BRAKE</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_ZeroPowerBehavior" id="nky64k{t(ks_U@G0Rld6">
+<field name="PROP">ZeroPowerBehavior</field>
+<field name="IDENTIFIER1">FLAsDcMotor</field>
+<field name="IDENTIFIER2">FRAsDcMotor</field>
+<data>{"IDENTIFIER1":"FL","IDENTIFIER2":"FR"}</data>
+<value name="VALUE1">
+<shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="gCw1=VZx;$S__paimVhN">
+<field name="ZERO_POWER_BEHAVIOR">BRAKE</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="Qi-NO.b]OM~!ms6?Rz;P">
+<field name="ZERO_POWER_BEHAVIOR">BRAKE</field>
+</shadow>
+</value>
+<next>
+<block type="variables_set" id="+-ZZFRLQyzJ4MePH$ka+">
+<field name="VAR" id="%-%z$qbden%6Gn8xqZS@">BL pos</field>
+<value name="VALUE">
+<block type="math_number" id="u)urQH0a|zU^3xb],@hm">
+<field name="NUM">0</field>
+</block>
+</value>
+<next>
+<block type="variables_set" id="L!SWjZCODqJ%.qkALqub">
+<field name="VAR" id="BrD`NEY2nDK*zf/:-$%3">BR pos</field>
+<value name="VALUE">
+<block type="math_number" id="SmQ?BAL?v9%CZKp!omVM">
+<field name="NUM">0</field>
+</block>
+</value>
+<next>
+<block type="variables_set" id="^3J9PIx7cyKH,A6wfecO">
+<field name="VAR" id="dg:5AI.KbPFs]oGPHZg5">FL pos</field>
+<value name="VALUE">
+<block type="math_number" id="QpqLB~~#1WU/ha~tjq@?">
+<field name="NUM">0</field>
+</block>
+</value>
+<next>
+<block type="variables_set" id="XNkXQg4rf2$RszL36GG.">
+<field name="VAR" id="vJv}1BOg.%XQL3vWRuaX">FR pos</field>
+<value name="VALUE">
+<block type="math_number" id="Do.37I~uq3)K_97KBTB$">
+<field name="NUM">0</field>
+</block>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="procedures_defnoreturn" id="s(Sr9x;}TFqN-x+jrBD(" x="-898" y="827">
+<mutation>
+<arg name="FLT" varid="`i!Y1c$vC#iw|N82Y6SF"/>
+<arg name="BRT" varid="RUvpa+|eIT$hXtC{[i$y"/>
+<arg name="FRT" varid="kvLplY1_9?N._I=RT?L^"/>
+<arg name="BLT" varid="=,1WiDu:1Qpn7O|+-TZt"/>
+<arg name="speed" varid="p(BbwL3:kG=CDv+$1=I/"/>
+</mutation>
+<field name="NAME">move</field>
+<comment pinned="false" h="80" w="160">Describe this function...</comment>
+<statement name="STACK">
+<block type="math_change" id="XbyUF%%[Yde?f;J{Si%m">
+<field name="VAR" id="dg:5AI.KbPFs]oGPHZg5">FL pos</field>
+<value name="DELTA">
+<shadow type="math_number" id="RGx!IyfrW%+iSmLaO3Cu">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="E2gx!}u4)}j/I6gh.pa(">
+<field name="VAR" id="`i!Y1c$vC#iw|N82Y6SF">FLT</field>
+</block>
+</value>
+<next>
+<block type="math_change" id="oiduK~p7N;;1+qs]k|0G">
+<field name="VAR" id="%-%z$qbden%6Gn8xqZS@">BL pos</field>
+<value name="DELTA">
+<shadow type="math_number" id="jKzI?CfuauIHjeG=QvG+">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="},)9WUt-3=mO$T8zRKRw">
+<field name="VAR" id="=,1WiDu:1Qpn7O|+-TZt">BLT</field>
+</block>
+</value>
+<next>
+<block type="math_change" id="_^38d8#/wqLvw{8~Y*Nj">
+<field name="VAR" id="BrD`NEY2nDK*zf/:-$%3">BR pos</field>
+<value name="DELTA">
+<shadow type="math_number" id="D~0`0?zPOW:q9Q4}545f">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="hr4fJp6azX=s$Q?XU+Tr">
+<field name="VAR" id="RUvpa+|eIT$hXtC{[i$y">BRT</field>
+</block>
+</value>
+<next>
+<block type="math_change" id="zFC99B1gw%B/K0rPs/5J">
+<field name="VAR" id="vJv}1BOg.%XQL3vWRuaX">FR pos</field>
+<value name="DELTA">
+<shadow type="math_number" id="`UtlsgvMpd]nQj}X3jnZ">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id=".eQUgxWVT/T}blzz$@Lt">
+<field name="VAR" id="kvLplY1_9?N._I=RT?L^">FRT</field>
+</block>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="!:6*q!H9oxl{0J1JD9]l">
+<field name="PROP">TargetPosition</field>
+<field name="IDENTIFIER1">BLAsDcMotor</field>
+<field name="IDENTIFIER2">BRAsDcMotor</field>
+<data>{"IDENTIFIER1":"BL","IDENTIFIER2":"BR"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="+jT-B)PrAS{~Fkskx7G`">
+<field name="NUM">0</field>
+</shadow>
+<block type="variables_get" id="}E$M/hYinHf9}?4Sy+~b">
+<field name="VAR" id="%-%z$qbden%6Gn8xqZS@">BL pos</field>
+</block>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="tZS6er2kyy~eo7|?0O(6">
+<field name="NUM">0</field>
+</shadow>
+<block type="variables_get" id="|9#wh@T*)qWwAv;~w%l|">
+<field name="VAR" id="BrD`NEY2nDK*zf/:-$%3">BR pos</field>
+</block>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="~dI(hYD9NjF~4Ts~saq;">
+<field name="PROP">TargetPosition</field>
+<field name="IDENTIFIER1">FLAsDcMotor</field>
+<field name="IDENTIFIER2">FRAsDcMotor</field>
+<data>{"IDENTIFIER1":"FL","IDENTIFIER2":"FR"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="H{d$fr7Qf@PXALOqbflZ">
+<field name="NUM">0</field>
+</shadow>
+<block type="variables_get" id="@6xc1[x6oib/ubPM3y.$">
+<field name="VAR" id="dg:5AI.KbPFs]oGPHZg5">FL pos</field>
+</block>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="#wOG0Vf@$bwgFHhs17E[">
+<field name="NUM">0</field>
+</shadow>
+<block type="variables_get" id="!sfTy|[W`#Amn)%f/FB(">
+<field name="VAR" id="vJv}1BOg.%XQL3vWRuaX">FR pos</field>
+</block>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_RunMode" id="lN(7FRj]M,)#W*.n)TU#">
+<field name="PROP">Mode</field>
+<field name="IDENTIFIER1">BLAsDcMotor</field>
+<field name="IDENTIFIER2">BRAsDcMotor</field>
+<data>{"IDENTIFIER1":"BL","IDENTIFIER2":"BR"}</data>
+<value name="VALUE1">
+<shadow type="dcMotor_typedEnum_runMode" id="8x2-3qXp9pE1MD,jGxMb">
+<field name="RUN_MODE">RUN_TO_POSITION</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="dcMotor_typedEnum_runMode" id="]2cKRA[YF)8)I]=wpB2A">
+<field name="RUN_MODE">RUN_TO_POSITION</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_RunMode" id="h|3U%3:iOa]t:~G!s2(2">
+<field name="PROP">Mode</field>
+<field name="IDENTIFIER1">FRAsDcMotor</field>
+<field name="IDENTIFIER2">FLAsDcMotor</field>
+<data>{"IDENTIFIER1":"FR","IDENTIFIER2":"FL"}</data>
+<value name="VALUE1">
+<shadow type="dcMotor_typedEnum_runMode" id="UP[U6]`nWw:lh+cgXgIY">
+<field name="RUN_MODE">RUN_TO_POSITION</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="dcMotor_typedEnum_runMode" id="UP+s,l2.aH!.$(G-pXkn">
+<field name="RUN_MODE">RUN_TO_POSITION</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="R,8ixCC:vA!~kdM_[oJI">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">BLAsDcMotor</field>
+<field name="IDENTIFIER2">BRAsDcMotor</field>
+<data>{"IDENTIFIER1":"BL","IDENTIFIER2":"BR"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="pGA?g_ahae@mqafIi?mb">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="yHRw*o~[b#VZM|KyQ~Qu">
+<field name="VAR" id="p(BbwL3:kG=CDv+$1=I/">speed</field>
+</block>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="16A$KF8X6[9{nCntbH$_">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="o7~CYAkNl0hC_Rvf^*:L">
+<field name="VAR" id="p(BbwL3:kG=CDv+$1=I/">speed</field>
+</block>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="F?AiKuW(++)*27xEm6)V">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">FLAsDcMotor</field>
+<field name="IDENTIFIER2">FRAsDcMotor</field>
+<data>{"IDENTIFIER1":"FL","IDENTIFIER2":"FR"}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="SZt1g+X=FQFG:-9tDliz">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="MOv3WWTb..ToihOOww?D">
+<field name="VAR" id="p(BbwL3:kG=CDv+$1=I/">speed</field>
+</block>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="ZEO{6}Fi^PR84BcZl?L]">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="NuQq|654.MG+5(qt)Ubv">
+<field name="VAR" id="p(BbwL3:kG=CDv+$1=I/">speed</field>
+</block>
+</value>
+<next>
+<block type="controls_whileUntil" id="?R+#}+x]lM*j;VMB3g2(">
+<field name="MODE">WHILE</field>
+<statement name="DO">
+<block type="linearOpMode_idle" id="Cc*Fjpaj#AqabS]]:i*j"/>
+</statement>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="procedures_defnoreturn" id="WtpyD@tEu+EoY=P9iY,D" deletable="false" x="44" y="957">
+<field name="NAME">runOpMode</field>
+<comment pinned="false" h="45" w="532">This function is executed when this OpMode is selected from the Driver Station.</comment>
+<statement name="STACK">
+<block type="dcMotor_setProperty_Direction" id="%52-~;iBk}$hIt!iov1_">
+<field name="IDENTIFIER">FLAsDcMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"FL"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id="@|Kb`n3zIOb)d_yPi-8G">
+<field name="DIRECTION">REVERSE</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Direction" id=":90A/v|]VxqphTMs=F,0">
+<field name="IDENTIFIER">BRAsDcMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"BR"}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id="9K[GsT]O`bz0nwgJ6p~0">
+<field name="DIRECTION">REVERSE</field>
+</shadow>
+</value>
+<next>
+<block type="comment" id="Lc#BFtj*NTB48YL;eBl.">
+<field name="COMMENT">Put initialization blocks here.</field>
+<next>
+<block type="procedures_callnoreturn" id="SGS7Q5Q1i^:mm5[I.nI_">
+<mutation name="encoder init"/>
+<next>
+<block type="linearOpMode_waitForStart" id=":`$wN_ci`O;o6P0~.(+g">
+<next>
+<block type="controls_if" id="k9Va|(s=2(?RTgi*AEpt">
+<value name="IF0">
+<block type="linearOpMode_opModeIsActive" id="BRiQs[SWx!ntyE12;}]:"/>
+</value>
+<statement name="DO0">
+<block type="telemetry_update" id="cBkRhRF4c_x,V7K7tnf+">
+<next>
+<block type="procedures_callnoreturn" id="#r`[4,BODCwe126u7(/5">
+<mutation name="move">
+<arg name="FLT"/>
+<arg name="BRT"/>
+<arg name="FRT"/>
+<arg name="BLT"/>
+<arg name="speed"/>
+</mutation>
+<value name="ARG0">
+<block type="math_number" id="GV!V)7qsO%`[dCBE.o;W">
+<field name="NUM">-1200</field>
+</block>
+</value>
+<value name="ARG1">
+<block type="math_number" id="Alj@Q=Li7f8fCIZ0gFL;">
+<field name="NUM">1200</field>
+</block>
+</value>
+<value name="ARG2">
+<block type="math_number" id="4voC?FisHU?n9~u]3m(#">
+<field name="NUM">-1200</field>
+</block>
+</value>
+<value name="ARG3">
+<block type="math_number" id="RY_RZSesiZVnppI9O-}c">
+<field name="NUM">1200</field>
+</block>
+</value>
+<value name="ARG4">
+<block type="math_number" id=",-8D%leH2XeZb[_x-f/n">
+<field name="NUM">0.7</field>
+</block>
+</value>
+</block>
+</next>
+</block>
+</statement>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="logic_operation" id="_FC(dH]+7^5%1jN~Fd-9" x="-718" y="1523">
+<field name="OP">AND</field>
+<value name="A">
+<block type="linearOpMode_opModeIsActive" id="-A}7-.e3_FBl[]XuBmpa"/>
+</value>
+<value name="B">
+<block type="logic_operation" id="e#l2jerFPJACDNwhw;Cs">
+<field name="OP">AND</field>
+<value name="A">
+<block type="dcMotor_isBusy" id="kQs9N0@=FFYaJ_(?!w^P">
+<field name="IDENTIFIER">BLAsDcMotor</field>
+<data>{"IDENTIFIER":"BL"}</data>
+</block>
+</value>
+<value name="B">
+<block type="logic_operation" id="%|Qxk9dMi.g$i%x5C?BH">
+<field name="OP">AND</field>
+<value name="A">
+<block type="dcMotor_isBusy" id="p(ZjNm^Dr-yESRS=xn;N">
+<field name="IDENTIFIER">BRAsDcMotor</field>
+<data>{"IDENTIFIER":"BR"}</data>
+</block>
+</value>
+<value name="B">
+<block type="logic_operation" id="(jcqvHH0=nND@ltXA%a|">
+<field name="OP">AND</field>
+<value name="A">
+<block type="dcMotor_isBusy" id="z^|7t6sRlBy1kj#KjdR4">
+<field name="IDENTIFIER">FLAsDcMotor</field>
+<data>{"IDENTIFIER":"FL"}</data>
+</block>
+</value>
+<value name="B">
+<block type="dcMotor_isBusy" id="vp,/!a)hIUbDb1.o|lYa">
+<field name="IDENTIFIER">FRAsDcMotor</field>
+<data>{"IDENTIFIER":"FR"}</data>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+</block>
+</xml><?xml version='1.0' encoding='UTF-8' standalone='yes' ?><Extra><OpModeMeta flavor="AUTONOMOUS" group="" /><Enabled value="false" /></Extra>

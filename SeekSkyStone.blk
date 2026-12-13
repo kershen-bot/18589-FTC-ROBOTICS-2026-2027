@@ -1,0 +1,1652 @@
+<xml xmlns="http://www.w3.org/1999/xhtml">
+<variables>
+<variable type="" id="/#3N]3OL1iH%_BSN8u0}">recognitions</variable>
+<variable type="" id="G`^5O3d6Il}yLMM`y/Np">recognition</variable>
+<variable type="" id="R`+Je9?Q+GN5%uJ-Mj+@">goldMineralX</variable>
+<variable type="" id="N$Z1Hl/n+mA4{j`E3,mP">GoldLocation</variable>
+<variable type="" id="$+[KAU+/?;|]tR#cP`JZ">{tfodRecognitionVariable}</variable>
+<variable type="" id="]uIG=sT^6STO/iB149AY">i</variable>
+<variable type="" id="ry#MZo/]w#!vQvc(X{z6">ObjectWidth</variable>
+<variable type="" id="kU7n_PrU_T!Oh(U7P6;;">ImageHeight</variable>
+<variable type="" id="00{RYhrN*T6^]n5YZDEu">ObjectHeight</variable>
+<variable type="" id="z|I0Z#9cBrXA3pE%w}K{">ObjectAngle</variable>
+<variable type="" id="6|HE0qUm4:4%M9ar4D,-">ObjectHeightRatio</variable>
+<variable type="" id=",DMI33b.Nu!-,{Djs2C@">LeftPower</variable>
+<variable type="" id="r(EH[-A?2C^6^{9qqY{Z">RightPower</variable>
+<variable type="" id="v^hxP@+pPM8KmtY2m+H_">SkystoneCount</variable>
+<variable type="" id="LhCg3~^;6mYd;CXSAaVW">SkystoneFound</variable>
+<variable type="" id="f~o?z{nqCxN*%U6wXs;a">TargetHeightRatio</variable>
+</variables>
+<block type="procedures_defnoreturn" id="WtpyD@tEu+EoY=P9iY,D" deletable="false" editable="false" x="32" y="42">
+<field name="NAME">runOpMode</field>
+<comment pinned="false" h="32" w="532">This function is executed when this Op Mode is selected from the Driver Station.</comment>
+<statement name="STACK">
+<block type="comment" id="Lc#BFtj*NTB48YL;eBl.">
+<field name="COMMENT">Initialization</field>
+<next>
+<block type="telemetry_addTextData_All" id="Ku7/n[E3/RSW[pba}Od!">
+<value name="KEY">
+<shadow type="text" id="JZT[(/%=rW4lE.ZQ5~ep">
+<field name="TEXT">Init </field>
+</shadow>
+</value>
+<value name="TEXT">
+<shadow type="text" id="@)yhx+`,(ABy`.wQ$ghS">
+<field name="TEXT">started</field>
+</shadow>
+</value>
+<next>
+<block type="telemetry_update" id="zM_+0c$/%O.@UGp9DQrI">
+<next>
+<block type="dcMotor_setProperty_Direction" id="nDrZ.F4Uam=KV)$Kw_kd">
+<field name="IDENTIFIER">LeftMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"LeftMotor "}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id="RuDI:K2j3Wx4{N%d@V};">
+<field name="DIRECTION">REVERSE</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="`e)$H}Ls`{a~/m-I5q[T">
+<field name="IDENTIFIER">UpperServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"UpperServo"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="=IY13u@yG$rAFH{VNJz|">
+<field name="NUM">1</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="^()T(m}DYT,N]Pig~cn?">
+<field name="IDENTIFIER">LowerServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"LowerServo"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="!Fi,Lw96.3pq+MY9+M$_">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="comment" id="Dxd13%6xg%}=B?v:e)3X">
+<field name="COMMENT">Init Vuforia because Tensor Flow needs it.</field>
+<next>
+<block type="vuforiaSkyStone_initialize_withCameraDirection" id="T0qjt|-8|N_PBV=Exe`a">
+<value name="CAMERA_DIRECTION">
+<shadow type="navigation_typedEnum_cameraDirection" id="t!`cz7D#QRmW1+QP6]-k">
+<field name="CAMERA_DIRECTION">BACK</field>
+</shadow>
+</value>
+<value name="USE_EXTENDED_TRACKING">
+<shadow type="logic_boolean" id="aJ1OFHg7QmKI2-^lP0|y">
+<field name="BOOL">FALSE</field>
+</shadow>
+</value>
+<value name="ENABLE_CAMERA_MONITORING">
+<shadow type="logic_boolean" id="ak~(3i-6n7AF{w)JbKi!">
+<field name="BOOL">TRUE</field>
+</shadow>
+</value>
+<value name="CAMERA_MONITOR_FEEDBACK">
+<shadow type="navigation_typedEnum_cameraMonitorFeedback" id="7Kc(wLHa%O_v+ED=:qXu">
+<field name="CAMERA_MONITOR_FEEDBACK">AXES</field>
+</shadow>
+</value>
+<value name="PHONE_LOCATION_ON_ROBOT_DX">
+<shadow type="math_number" id="atP9#[rZZR~+3B*#@6TA">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="PHONE_LOCATION_ON_ROBOT_DY">
+<shadow type="math_number" id="m^S3aE]p%y6ppp]hoQ@L">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="PHONE_LOCATION_ON_ROBOT_DZ">
+<shadow type="math_number" id="Z0u6A#.%~2^7wRio1`zc">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="PHONE_LOCATION_ON_ROBOT_X_ANGLE">
+<shadow type="math_number" id="BHzY9olmc3cW7nh)2bD@">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="PHONE_LOCATION_ON_ROBOT_Y_ANGLE">
+<shadow type="math_number" id="!|47).d=UYRaF}MR@28L">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="PHONE_LOCATION_ON_ROBOT_Z_ANGLE">
+<shadow type="math_number" id="i#4)T`]jMVAgCo8Q`d`T">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="USE_COMPETITION_FIELD_TARGET_LOCATIONS">
+<shadow type="logic_boolean" id=",5x]sPiU%#wFOS88kd`J">
+<field name="BOOL">FALSE</field>
+</shadow>
+</value>
+<next>
+<block type="telemetry_addTextData_All" id="N,auA:Flk3pGy1(JZT^$">
+<value name="KEY">
+<shadow type="text" id="/d@/r)dW0Xvc*mb1cm:R">
+<field name="TEXT">Vuforia</field>
+</shadow>
+</value>
+<value name="TEXT">
+<shadow type="text" id="=#hj0`/huELU]L,V8@4,">
+<field name="TEXT">initialized</field>
+</shadow>
+</value>
+<next>
+<block type="telemetry_update" id="/5OC?v/nm0`36sf.AljT">
+<next>
+<block type="comment" id="uvmMa3r~u2[$X~:H~z:c">
+<field name="COMMENT">Let's use 70% minimum confidence and</field>
+<next>
+<block type="comment" id="fG8NPY/!)hG7rzvzL`oR">
+<field name="COMMENT">and no object tracker.</field>
+<next>
+<block type="tfodSkyStone_initialize" id=";O#CD/XP-GgU+k*zoAKW">
+<value name="MINIMUM_CONFIDENCE">
+<shadow type="math_number" id="0?K!7,y=cz:0X6Jk])^t">
+<field name="NUM">0.7</field>
+</shadow>
+</value>
+<value name="USE_OBJECT_TRACKER">
+<shadow type="logic_boolean" id="{W#H0mY(/M(cH(]8EyA3">
+<field name="BOOL">FALSE</field>
+</shadow>
+</value>
+<value name="ENABLE_CAMERA_MONITORING">
+<shadow type="logic_boolean" id="q0}$dI/~,P8!wdf*/e~r">
+<field name="BOOL">TRUE</field>
+</shadow>
+</value>
+<next>
+<block type="telemetry_addTextData_All" id="/Zm[n8^)(`(S}Ab9j!;|">
+<value name="KEY">
+<shadow type="text" id="E)4aB(Zb2,Da/0v0AiN=">
+<field name="TEXT">&gt;</field>
+</shadow>
+</value>
+<value name="TEXT">
+<shadow type="text" id="^u5_oh+s(.Vs1Kk;$yw9">
+<field name="TEXT">Press Play to start</field>
+</shadow>
+</value>
+<next>
+<block type="telemetry_update" id="`rJ%{oj+DwnK_A*k^k]W">
+<next>
+<block type="comment" id="t7N!HVqSpr$CMx[qifUa">
+<field name="COMMENT">Set target ratio of object height to image</field>
+<next>
+<block type="comment" id="{)$qKQ-X%xsK*p?aM2Ku">
+<field name="COMMENT">height value corresponding to the length</field>
+<next>
+<block type="comment" id="c!Yu:Am}T0=#hlbGG6m~">
+<field name="COMMENT">of the robot's neck.</field>
+<next>
+<block type="variables_set" id="S.qG_O9`;4S2(y0oW7y{">
+<field name="VAR" id="f~o?z{nqCxN*%U6wXs;a" variabletype="">TargetHeightRatio</field>
+<value name="VALUE">
+<block type="math_number" id="JFW=Igdz$!m0hz`MPWB7">
+<field name="NUM">0.8</field>
+</block>
+</value>
+<next>
+<block type="linearOpMode_waitForStart" id=":`$wN_ci`O;o6P0~.(+g">
+<next>
+<block type="tfodSkyStone_activate" id="O%4}2?{FApb71kt1LdnT">
+<next>
+<block type="comment" id="B*z~QIF/D#V,id{X{}1U">
+<field name="COMMENT">We'll loop until gold block captured or time is up</field>
+<next>
+<block type="variables_set" id="AO7X`%V#^Ym3CnbhUJm9">
+<field name="VAR" id="LhCg3~^;6mYd;CXSAaVW" variabletype="">SkystoneFound</field>
+<value name="VALUE">
+<block type="logic_boolean" id="1hF%)CuJ3LPE^C+K!/YG">
+<field name="BOOL">FALSE</field>
+</block>
+</value>
+<next>
+<block type="controls_whileUntil" id="^0Kagy/e+Ea{rbZPv2G6">
+<field name="MODE">WHILE</field>
+<value name="BOOL">
+<block type="logic_operation" id="j7.HKrAm@;K93V@iW-0k">
+<field name="OP">AND</field>
+<value name="A">
+<block type="linearOpMode_opModeIsActive" id="e)cr{!2VIET83s,JWC.=">
+</block>
+</value>
+<value name="B">
+<block type="logic_negate" id="g*2]bzt53-~%#42z4@AR">
+<value name="BOOL">
+<block type="variables_get" id="*VRu;NcNXF|wb{eAM2aK">
+<field name="VAR" id="LhCg3~^;6mYd;CXSAaVW" variabletype="">SkystoneFound</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO">
+<block type="comment" id="@XO$3-Sop#B_N}=$8fZ_">
+<field name="COMMENT">Get list of current recognitions.</field>
+<next>
+<block type="variables_set" id="B7{!`sw[tkF_Hi=%$4{*">
+<field name="VAR" id="/#3N]3OL1iH%_BSN8u0}" variabletype="">recognitions</field>
+<value name="VALUE">
+<block type="tfodSkyStone_getRecognitions" id="Oz[@Z[k?1HnYshloS#co">
+</block>
+</value>
+<next>
+<block type="comment" id="`sNQ_kg|]+Quo4Ut,8]8">
+<field name="COMMENT">Report number of recognitions.</field>
+<next>
+<block type="telemetry_addNumericData_Number" id="Zkrz.VjJ!U6z3{JdE#fd">
+<value name="KEY">
+<shadow type="text" id="_Kn4]|l{GWqUlPOEScfN">
+<field name="TEXT">Objects Recognized</field>
+</shadow>
+</value>
+<value name="NUMBER">
+<shadow type="math_number" id="JSYvD-}LEKoJ?QsqZ!h|">
+<field name="NUM">123</field>
+</shadow>
+<block type="lists_length" id="qwKl8YQD=TkSd8}.sJVx">
+<value name="VALUE">
+<block type="variables_get" id="$v{=?ZNkZ-d7:w)(]$~*">
+<field name="VAR" id="/#3N]3OL1iH%_BSN8u0}" variabletype="">recognitions</field>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="comment" id="y+N3aR_VTW^9u~wo^qY#">
+<field name="COMMENT">If some objects detected...</field>
+<next>
+<block type="controls_if" id="!Sv$]=^{^u}:|cXQa1Gq">
+<mutation else="1">
+</mutation>
+<value name="IF0">
+<block type="logic_compare" id="wF~s1Y;}C2HJ-cG}q`1n">
+<field name="OP">GT</field>
+<value name="A">
+<block type="lists_length" id="jj`xhhR?O%]N}b/:6MyX">
+<value name="VALUE">
+<block type="variables_get" id="p_xDAQYUS(qPRkTJD5SL">
+<field name="VAR" id="/#3N]3OL1iH%_BSN8u0}" variabletype="">recognitions</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="^O#eoysKQGIj8,}(=_Yf">
+<field name="NUM">0</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="comment" id="jrd27@OUZvO@`2kBRa1u">
+<field name="COMMENT">...let's count how many are gold.</field>
+<next>
+<block type="variables_set" id="`j6Zp*e2(+!iODU1{aSP">
+<field name="VAR" id="v^hxP@+pPM8KmtY2m+H_" variabletype="">SkystoneCount</field>
+<value name="VALUE">
+<block type="math_number" id="{.uquGpn3@U=rUuR@#kY">
+<field name="NUM">0</field>
+</block>
+</value>
+<next>
+<block type="comment" id="u{AvKb0/[~.r{$M7izCB">
+<field name="COMMENT">Step through the stones detected.</field>
+<next>
+<block type="controls_forEach" id="Q*5CVh;P2/8*Wih}/;e^">
+<field name="VAR" id="G`^5O3d6Il}yLMM`y/Np" variabletype="">recognition</field>
+<value name="LIST">
+<block type="variables_get" id="`3)iu-SD]TlRvM43d@yb">
+<field name="VAR" id="/#3N]3OL1iH%_BSN8u0}" variabletype="">recognitions</field>
+</block>
+</value>
+<statement name="DO">
+<block type="controls_if" id=")A40~D{7Z]4q)rSG?q(?">
+<value name="IF0">
+<block type="logic_compare" id="_#E:StVK%odD:KNhtDX)">
+<field name="OP">EQ</field>
+<value name="A">
+<block type="tfodRecognition_getProperty_String" id="N+uO$lD+Movz2/rHzzi/">
+<field name="PROP">Label</field>
+<value name="TFOD_RECOGNITION">
+<block type="variables_get" id="S,#fMhx}8;eKQ!W8j)wO">
+<field name="VAR" id="G`^5O3d6Il}yLMM`y/Np" variabletype="">recognition</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<block type="tfodSkyStone_typedEnum_label" id="A)6`*vn_l~]S^7tdoZ(3">
+<field name="LABEL">Skystone</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="comment" id="bha0oTCJcQbETFJXm1={">
+<field name="COMMENT">A Skystone has been detected.</field>
+<next>
+<block type="variables_set" id="}IGOEL/kg{EOq{D:))H}">
+<field name="VAR" id="v^hxP@+pPM8KmtY2m+H_" variabletype="">SkystoneCount</field>
+<value name="VALUE">
+<block type="math_arithmetic" id="@%Oz6etdF%@(Jtlr7:LP">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number" id="l-6A5ds?Iuk]FklMy+7@">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="hy4HaixDBSnV!,^LMpiB">
+<field name="VAR" id="v^hxP@+pPM8KmtY2m+H_" variabletype="">SkystoneCount</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="o/O7l?$Ia4pro9BC,$80">
+<field name="NUM">1</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block type="comment" id="8lk,h2Jn|WgupZnRV*/2">
+<field name="COMMENT">We can assume this is the first Skystone</field>
+<next>
+<block type="comment" id="9F?B$ksV(PeV;IQIFL)c">
+<field name="COMMENT">because we break out of this loop below after</field>
+<next>
+<block type="comment" id="bnkyMu3:Q_Ki2/^d4@/h">
+<field name="COMMENT">using the information from the first Skystone.</field>
+<next>
+<block type="comment" id="Pdlp;X{}dXM.ayARlOVP">
+<field name="COMMENT">We don't need to calculate turn angle to Skystone</field>
+<next>
+<block type="comment" id="i2=t4HCAto8gMEfVGUad">
+<field name="COMMENT">because TensorFlow has estimated it for us.</field>
+<next>
+<block type="variables_set" id="V{^g3dY]ie-(Xxd:]T8N">
+<field name="VAR" id="z|I0Z#9cBrXA3pE%w}K{" variabletype="">ObjectAngle</field>
+<value name="VALUE">
+<block type="tfodRecognition_estimateAngleToObject" id="Ulnf%[KIp7rpIt%13$Xz">
+<value name="TFOD_RECOGNITION">
+<block type="variables_get" id="JY^Kn0DH+s#BUJk8CS6v">
+<field name="VAR" id="G`^5O3d6Il}yLMM`y/Np" variabletype="">recognition</field>
+</block>
+</value>
+<value name="ANGLE_UNIT">
+<shadow type="navigation_typedEnum_angleUnit" id="KbR^QpFHxX{w#$Y.uK+r">
+<field name="ANGLE_UNIT">DEGREES</field>
+</shadow>
+</value>
+</block>
+</value>
+<next>
+<block type="comment" id="fen89g]A!^nd~F,CQ3c}">
+<field name="COMMENT">Negative angle means Skystone is left, else right.</field>
+<next>
+<block type="telemetry_addNumericData_Number" id="6zDEfXLv;X:JmI1W:gnT">
+<value name="KEY">
+<shadow type="text" id="KGUGf3k];{oVjJ:I=Cuq">
+<field name="TEXT">Estimated Angle</field>
+</shadow>
+</value>
+<value name="NUMBER">
+<shadow type="math_number" id="JSYvD-}LEKoJ?QsqZ!h|">
+<field name="NUM">123</field>
+</shadow>
+<block type="variables_get" id="zZ#_*#!lSc12]1s@M*++">
+<field name="VAR" id="z|I0Z#9cBrXA3pE%w}K{" variabletype="">ObjectAngle</field>
+</block>
+</value>
+<next>
+<block type="controls_if" id="Fe%+r7[:srsk}5*)Nf5b">
+<mutation else="1">
+</mutation>
+<value name="IF0">
+<block type="logic_compare" id="Nql#9z+tsNzCY]c9=7Xr">
+<field name="OP">GT</field>
+<value name="A">
+<block type="variables_get" id="7zqKPt`VI]4,SLSM:ii?">
+<field name="VAR" id="z|I0Z#9cBrXA3pE%w}K{" variabletype="">ObjectAngle</field>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="fpXv]]%!p,I0lS=*{MKH">
+<field name="NUM">0</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="telemetry_addTextData_All" id="d@08Cn#+QapI14X~`N,n">
+<value name="KEY">
+<shadow type="text" id="h+zy+P5dP$14IahEHGiT">
+<field name="TEXT">Direction</field>
+</shadow>
+</value>
+<value name="TEXT">
+<shadow type="text" id="ue)Y#UG_2qoR^{*%ArS{">
+<field name="TEXT">Right</field>
+</shadow>
+</value>
+</block>
+</statement>
+<statement name="ELSE">
+<block type="telemetry_addTextData_All" id="1KdUor=$`zF?@.lB%VG$">
+<value name="KEY">
+<shadow type="text" id="0p2a;J^/E8Lg6s:*p^ZD">
+<field name="TEXT">Direction</field>
+</shadow>
+</value>
+<value name="TEXT">
+<shadow type="text" id="t1Od3KgO-%NhefZQLgUh">
+<field name="TEXT">Left</field>
+</shadow>
+</value>
+</block>
+</statement>
+<next>
+<block type="comment" id="`EcTdIka]9w2XAuXf(5R">
+<field name="COMMENT">Calculate power levels for turn toward Skystone.</field>
+<next>
+<block type="variables_set" id="!#D0@[u__UF)qpjOpXLK">
+<field name="VAR" id=",DMI33b.Nu!-,{Djs2C@" variabletype="">LeftPower</field>
+<value name="VALUE">
+<block type="math_arithmetic" id=":C!nC@:JEXh;5ip/HV*q">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number" id="By,M4HoG%d#vrN#I]jnT">
+<field name="NUM">0.25</field>
+</shadow>
+</value>
+<value name="B">
+<shadow type="math_number" id="qggPzPv8.d~b]u.UyIhe">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="KD-8xaAf{`x|/+i(Y+$g">
+<field name="OP">DIVIDE</field>
+<value name="A">
+<shadow type="math_number" id="=LxY2#4!4bB%Q2;{j}kg">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="oWR@Z;3kp0B!M;zZOaBM">
+<field name="VAR" id="z|I0Z#9cBrXA3pE%w}K{" variabletype="">ObjectAngle</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="0FRQkL^Q*T81aP*2{r3=">
+<field name="NUM">45</field>
+</shadow>
+</value>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="variables_set" id="~?Q+$UN!TEVAb1VTZ5dX">
+<field name="VAR" id="r(EH[-A?2C^6^{9qqY{Z" variabletype="">RightPower</field>
+<value name="VALUE">
+<block type="math_arithmetic" id="rE9!f4/9q:8UF=3O/?`Y">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number" id="gs/,Zxi-2MTP8D`|7;!D">
+<field name="NUM">-0.25</field>
+</shadow>
+</value>
+<value name="B">
+<shadow type="math_number" id="qggPzPv8.d~b]u.UyIhe">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="S,]M@-nDO/,~j_?}`/OC">
+<field name="OP">DIVIDE</field>
+<value name="A">
+<shadow type="math_number" id="=LxY2#4!4bB%Q2;{j}kg">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="/-]}:sOztKAAf31lj,M.">
+<field name="VAR" id="z|I0Z#9cBrXA3pE%w}K{" variabletype="">ObjectAngle</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="28hh^ivUf2S}@+qszMs5">
+<field name="NUM">45</field>
+</shadow>
+</value>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="comment" id="H2YD,GRd9E9jHQ9*[t7e">
+<field name="COMMENT">We'll be comparing the Skystone height</field>
+<next>
+<block type="comment" id="ZI6Re-FtV]oe,qxr~|Qw">
+<field name="COMMENT">to the height of the video image to estimate </field>
+<next>
+<block type="comment" id="-1j!;O$@lE(b2vV3OZ+R">
+<field name="COMMENT">how close the robot is to the Skystone.</field>
+<next>
+<block type="variables_set" id="prKh2hH5_?DHMWl6[U?=">
+<field name="VAR" id="kU7n_PrU_T!Oh(U7P6;;" variabletype="">ImageHeight</field>
+<value name="VALUE">
+<block type="tfodRecognition_getProperty_Number" id="9|pg$7K:rVi#sK08Lzp]">
+<field name="PROP">ImageHeight</field>
+<value name="TFOD_RECOGNITION">
+<block type="variables_get" id="zf}9$fKxZpfQbPY`nc]K">
+<field name="VAR" id="G`^5O3d6Il}yLMM`y/Np" variabletype="">recognition</field>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="variables_set" id="a,H~Nsx~M7IhXKBGU/Fn">
+<field name="VAR" id="00{RYhrN*T6^]n5YZDEu" variabletype="">ObjectHeight</field>
+<value name="VALUE">
+<block type="tfodRecognition_getProperty_Number" id="pty#V,UX*M6^$AMtg!y3">
+<field name="PROP">Height</field>
+<value name="TFOD_RECOGNITION">
+<block type="variables_get" id="D#9~W?3uEd=_#s`%w93Q">
+<field name="VAR" id="G`^5O3d6Il}yLMM`y/Np" variabletype="">recognition</field>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="comment" id="UQ#*X^{pM+xr4mrK;Vt|">
+<field name="COMMENT">Calculate height of Skystone relative to image height.</field>
+<next>
+<block type="comment" id="zm@@g#s%Me8zjQa$~jDO">
+<field name="COMMENT">Larger ratio means robot is closer to Skystone.</field>
+<next>
+<block type="variables_set" id="ZB#V;Cq`n8%Vg=ZFJt::">
+<field name="VAR" id="6|HE0qUm4:4%M9ar4D,-" variabletype="">ObjectHeightRatio</field>
+<value name="VALUE">
+<block type="math_arithmetic" id="}64x`e2/FBFQAk@}[.7$">
+<field name="OP">DIVIDE</field>
+<value name="A">
+<shadow type="math_number" id="m#sqWZb7x1v~[lt170zA">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="],RQS8Gt84(;Gznh`V+H">
+<field name="VAR" id="00{RYhrN*T6^]n5YZDEu" variabletype="">ObjectHeight</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="Z+Ve%rugPA8|C1]UR^n,">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="cCfzgc}Z3ypi7j$+CC/X">
+<field name="VAR" id="kU7n_PrU_T!Oh(U7P6;;" variabletype="">ImageHeight</field>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="telemetry_addNumericData_Number" id="5$(:96~8mVIqA_/(p~f[">
+<value name="KEY">
+<shadow type="text" id="_ChpUE~2%WtC+*$p*=M3">
+<field name="TEXT">HeightRatio</field>
+</shadow>
+</value>
+<value name="NUMBER">
+<shadow type="math_number" id="JSYvD-}LEKoJ?QsqZ!h|">
+<field name="NUM">123</field>
+</shadow>
+<block type="variables_get" id="9(FSu?CbQPvvRL-vZW4a">
+<field name="VAR" id="6|HE0qUm4:4%M9ar4D,-" variabletype="">ObjectHeightRatio</field>
+</block>
+</value>
+<next>
+<block type="comment" id="Tq_2RI+`3Ay6lJ]E{=rL">
+<field name="COMMENT">Use height ratio to determine distance.</field>
+<next>
+<block type="comment" id="p#dz1k;H^9m-|{G#+ajR">
+<field name="COMMENT">If height ratio larger than (target - tolerance)...</field>
+<next>
+<block type="controls_if" id="@1/Z-%,-n1-%3|k-0STh">
+<mutation elseif="1" else="1">
+</mutation>
+<value name="IF0">
+<block type="logic_compare" id="~N(dfJPKcwpGo?:cKao7">
+<field name="OP">LT</field>
+<value name="A">
+<block type="variables_get" id="Ih_M!8VaB?ee:1X20]CZ">
+<field name="VAR" id="6|HE0qUm4:4%M9ar4D,-" variabletype="">ObjectHeightRatio</field>
+</block>
+</value>
+<value name="B">
+<block type="math_arithmetic" id="/g(08U^/x$7@+!q]vmaV">
+<field name="OP">MINUS</field>
+<value name="A">
+<shadow type="math_number" id="$1x%Qi0S#3os.HuPz6ed">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="YaSG2pgN#;{ne7bREvkv">
+<field name="VAR" id="f~o?z{nqCxN*%U6wXs;a" variabletype="">TargetHeightRatio</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="ngL/=_EZAy*nMNBe,viH">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_number" id="c{ZTQt^Wn+:ru%A*5Dgb">
+<field name="NUM">0.05</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="comment" id="%HGPe+{wR?rPEV|50rK6">
+<field name="COMMENT">...not close enough yet.</field>
+<next>
+<block type="telemetry_addTextData_All" id="xy@3x6hdz]D}JpJgCZH#">
+<value name="KEY">
+<shadow type="text" id="PJ+cG46L8;Petq`[Ocx~">
+<field name="TEXT">Distance</field>
+</shadow>
+</value>
+<value name="TEXT">
+<shadow type="text" id="bqv^[Ttv-+gDu#L5%hnG">
+<field name="TEXT">Not close enough</field>
+</shadow>
+</value>
+<next>
+<block type="comment" id="1g}Np;TAPCFj]Sdg_/=6">
+<field name="COMMENT">If sum of turn powers are small</field>
+<next>
+<block type="controls_if" id="FfzY:{LcVA34P3?,3xud">
+<mutation else="1">
+</mutation>
+<value name="IF0">
+<block type="logic_compare" id="rmN$75f#kuX-)#(]]N6~">
+<field name="OP">LT</field>
+<value name="A">
+<block type="math_arithmetic" id="._XaTEE)|@jRMmY`jC0g">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number" id="hHT7Y(Oy[##|ptaQzW~B">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_single" id="ZJwC!P7}$NBs^JHHB8o.">
+<field name="OP">ABS</field>
+<value name="NUM">
+<shadow type="math_number" id=")ofeL)?Ae^5pu|=A28v|">
+<field name="NUM">9</field>
+</shadow>
+<block type="variables_get" id="2vZyNZb3dLQ/?0;}2t6t">
+<field name="VAR" id=",DMI33b.Nu!-,{Djs2C@" variabletype="">LeftPower</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="OD+5]o.K=*E1#%Ktw6`E">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_single" id="2*6n`5y-j@5QCdX3STvW">
+<field name="OP">ABS</field>
+<value name="NUM">
+<shadow type="math_number" id="b%a50V.tUwzdr8AQb!lA">
+<field name="NUM">9</field>
+</shadow>
+<block type="variables_get" id=";7R,)a|Ax[{w~/RRG}t}">
+<field name="VAR" id="r(EH[-A?2C^6^{9qqY{Z" variabletype="">RightPower</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="Xx8s;=:FAUJzNMhzYGG]">
+<field name="NUM">0.2</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="comment" id="G(%SCp=IY!9rn|y8q;Gx">
+<field name="COMMENT">...don't really need to turn.  Move forward.</field>
+<next>
+<block type="telemetry_addTextData_All" id="4=Z?3f9DuX;D?OOYhuZ$">
+<value name="KEY">
+<shadow type="text" id="s.Nh1Te5aIGJ=+pt;sa$">
+<field name="TEXT">Action</field>
+</shadow>
+</value>
+<value name="TEXT">
+<shadow type="text" id="DD:h%[T}27+gSg4O51t[">
+<field name="TEXT">Forward</field>
+</shadow>
+</value>
+<next>
+<block type="comment" id="2?/yYp0zL%;lD!(iFXU7">
+<field name="COMMENT">Go forward by setting power proportional to how</field>
+<next>
+<block type="comment" id="vBG0w.NZq|p$%OE;}kC8">
+<field name="COMMENT">far from target distance.</field>
+<next>
+<block type="variables_set" id="TLk]bt1T4sZ-!Z[R!4M!">
+<field name="VAR" id=",DMI33b.Nu!-,{Djs2C@" variabletype="">LeftPower</field>
+<value name="VALUE">
+<block type="math_arithmetic" id="bT#6EPdv(0;0RVgrlp]|">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number" id="esvM!dSk_paRO%`Of3M6">
+<field name="NUM">0.035</field>
+</shadow>
+</value>
+<value name="B">
+<shadow type="math_number" id="JW=dW4[$+G(G:q?L:RNj">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id=".9?XadVFB=+E(c%0t8X`">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number" id="q+s511!LEh:scxGDDLB@">
+<field name="NUM">0.5</field>
+</shadow>
+</value>
+<value name="B">
+<shadow type="math_number" id="N3#[!Gucxo!(h^qx$8P=">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="lHsiT5$d@%M=$[~IloH=">
+<field name="OP">MINUS</field>
+<value name="A">
+<shadow type="math_number" id="8e6RAV1nHqZsxfx~pu[|">
+<field name="NUM">0.5</field>
+</shadow>
+<block type="math_arithmetic" id="hguM6aX)u1RMR==9SGm2">
+<field name="OP">MINUS</field>
+<value name="A">
+<shadow type="math_number" id="$1x%Qi0S#3os.HuPz6ed">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="%u!$p}x^xFh(3@lQ}xe)">
+<field name="VAR" id="f~o?z{nqCxN*%U6wXs;a" variabletype="">TargetHeightRatio</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="ngL/=_EZAy*nMNBe,viH">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_number" id="5d$,yn|d)eTec3|bZEWJ">
+<field name="NUM">0.05</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="lL#t-@O4+R%OlcVB@)Ak">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="{:mj+@Z1{w8LGp_JrONU">
+<field name="VAR" id="6|HE0qUm4:4%M9ar4D,-" variabletype="">ObjectHeightRatio</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="variables_set" id="D1k_XM/#7*5#5d.`NL|r">
+<field name="VAR" id="r(EH[-A?2C^6^{9qqY{Z" variabletype="">RightPower</field>
+<value name="VALUE">
+<block type="variables_get" id="3%TGBk@gf1Z~{wEQbH*x">
+<field name="VAR" id=",DMI33b.Nu!-,{Djs2C@" variabletype="">LeftPower</field>
+</block>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+<statement name="ELSE">
+<block type="comment" id=".3Ia6Ys,cT}KA0c$OuLh">
+<field name="COMMENT">Else we'll turn to Skystone with current power levels.</field>
+<next>
+<block type="telemetry_addTextData_All" id="?r+FX/4~Az%VhP9h+db`">
+<value name="KEY">
+<shadow type="text" id="k322%4d_8@W,/2S8J*qX">
+<field name="TEXT">Action</field>
+</shadow>
+</value>
+<value name="TEXT">
+<shadow type="text" id="?OQqn:;j^pT`AuMxLxfc">
+<field name="TEXT">Turn</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="comment" id="![6ADKuv0IMEcz/Ssf2u">
+<field name="COMMENT">Else if height ratio more than (target+tolerance)...</field>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+<value name="IF1">
+<block type="logic_compare" id="QX`!yCzDx|l2MnK@D|IM">
+<field name="OP">GT</field>
+<value name="A">
+<block type="variables_get" id="(e%j8_-GK[hmomZ6YoDI">
+<field name="VAR" id="6|HE0qUm4:4%M9ar4D,-" variabletype="">ObjectHeightRatio</field>
+</block>
+</value>
+<value name="B">
+<block type="math_arithmetic" id="jH~tw7nkzI1)A2$D!NF)">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number" id="$1x%Qi0S#3os.HuPz6ed">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="K4~r1$$10r:K*.cDS[{%">
+<field name="VAR" id="f~o?z{nqCxN*%U6wXs;a" variabletype="">TargetHeightRatio</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="ngL/=_EZAy*nMNBe,viH">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_number" id="r_SqJUT@!ZFoISnMk;s]">
+<field name="NUM">0.05</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO1">
+<block type="comment" id="9OY5m[ia1ZZVkKgQ|WPs">
+<field name="COMMENT">...robot too close to Skystone.</field>
+<next>
+<block type="telemetry_addTextData_All" id="Tn|hUMGQp(4Bp(X~Fsh,">
+<value name="KEY">
+<shadow type="text" id="!+?h+VmqC]Ko}1o+CJ+W">
+<field name="TEXT">Distance</field>
+</shadow>
+</value>
+<value name="TEXT">
+<shadow type="text" id="(X95sG}-9iCJ6zNa}h|l">
+<field name="TEXT">Too close</field>
+</shadow>
+</value>
+<next>
+<block type="comment" id="**)t#Ow]^EgnnPd*L+-X">
+<field name="COMMENT">If calculated turn power levels are small...</field>
+<next>
+<block type="controls_if" id="f.y9~aKv^nkT[2b0^Px:">
+<mutation else="1">
+</mutation>
+<value name="IF0">
+<block type="logic_compare" id="*wXf+]B]rTQQ;JkR4Y`c">
+<field name="OP">LT</field>
+<value name="A">
+<block type="math_arithmetic" id="B.Yn@cpXSM{!)#{2,NXU">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number" id="hHT7Y(Oy[##|ptaQzW~B">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_single" id="0!c*F{?DWW7g2.67oXE2">
+<field name="OP">ABS</field>
+<value name="NUM">
+<shadow type="math_number" id=")ofeL)?Ae^5pu|=A28v|">
+<field name="NUM">9</field>
+</shadow>
+<block type="variables_get" id="=[qoD_:4?**Ux,k0{Xt_">
+<field name="VAR" id=",DMI33b.Nu!-,{Djs2C@" variabletype="">LeftPower</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="OD+5]o.K=*E1#%Ktw6`E">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_single" id="F.ha(^5Ge@.CPMzt8E~^">
+<field name="OP">ABS</field>
+<value name="NUM">
+<shadow type="math_number" id=")ofeL)?Ae^5pu|=A28v|">
+<field name="NUM">9</field>
+</shadow>
+<block type="variables_get" id="=Ec_4[}yhH3N1UP.ne8$">
+<field name="VAR" id="r(EH[-A?2C^6^{9qqY{Z" variabletype="">RightPower</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="*oAEO6qwXZGu.+(}?n/o">
+<field name="NUM">0.12</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="comment" id="a]RzP93yw}GNu2,D/9a_">
+<field name="COMMENT">...don't need to turn.  Backup instead by setting </field>
+<next>
+<block type="comment" id="aP]?MR--)Vsj0u{XG//y">
+<field name="COMMENT">power proportional to how far past target ratio</field>
+<next>
+<block type="telemetry_addTextData_All" id="7ml86X?Ny1Cu)+^Oq*yg">
+<value name="KEY">
+<shadow type="text" id=".rYS[mz82oz1{#m5S|_M">
+<field name="TEXT">Action</field>
+</shadow>
+</value>
+<value name="TEXT">
+<shadow type="text" id="oGI[;WbJsw%=Bn=Fewo|">
+<field name="TEXT">Back up</field>
+</shadow>
+</value>
+<next>
+<block type="variables_set" id="$)L2aNNlopFZw*;SJt#2">
+<field name="VAR" id=",DMI33b.Nu!-,{Djs2C@" variabletype="">LeftPower</field>
+<value name="VALUE">
+<block type="math_arithmetic" id="lV{mJz}vc?QFxI4q6y%y">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number" id="V0]b7-fc]t.TY(T!Z?Ib">
+<field name="NUM">-0.05</field>
+</shadow>
+</value>
+<value name="B">
+<shadow type="math_number" id="[GRq$kL?K6CfQCFDWX97">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="H$zPwSIC`$/_GqJ57cg#">
+<field name="OP">MULTIPLY</field>
+<value name="A">
+<shadow type="math_number" id="p}Uwx%D:[UQiGh4-Lv{n">
+<field name="NUM">-0.5</field>
+</shadow>
+</value>
+<value name="B">
+<shadow type="math_number" id="DH]T:G8ZVxZaM@ex7sgU">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_arithmetic" id="Wuj{oDvCM.$as[Aem3il">
+<field name="OP">MINUS</field>
+<value name="A">
+<shadow type="math_number" id="tU?,b{eWW-~7,uyF78gH">
+<field name="NUM">1.5</field>
+</shadow>
+<block type="math_arithmetic" id="443YbZL(DiRbz{|W?O!D">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number" id="$1x%Qi0S#3os.HuPz6ed">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="-~iu$D.*.2*[o6Lion.j">
+<field name="VAR" id="f~o?z{nqCxN*%U6wXs;a" variabletype="">TargetHeightRatio</field>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="ngL/=_EZAy*nMNBe,viH">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_number" id=".}Fb1za)2wRdX11x`mx`">
+<field name="NUM">0.05</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="8`h%ZZ$ORC#_}HuC7xIq">
+<field name="NUM">0.5</field>
+</shadow>
+<block type="variables_get" id=",RW2cHeYKwAsIj{(|i(!">
+<field name="VAR" id="f~o?z{nqCxN*%U6wXs;a" variabletype="">TargetHeightRatio</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="variables_set" id=",VE%~OS;N`uhTE=7e}pE">
+<field name="VAR" id="r(EH[-A?2C^6^{9qqY{Z" variabletype="">RightPower</field>
+<value name="VALUE">
+<block type="variables_get" id="Fq*I_*sh^Vcia|$M?zkk">
+<field name="VAR" id=",DMI33b.Nu!-,{Djs2C@" variabletype="">LeftPower</field>
+</block>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+<statement name="ELSE">
+<block type="comment" id=";eB2HF/Ude}cB:/TLDtm">
+<field name="COMMENT">Else use current power levels to turn to Skystone</field>
+<next>
+<block type="telemetry_addTextData_All" id="_:gMli:`lxCa@51P{JP%">
+<value name="KEY">
+<shadow type="text" id="L$X+:XZeH]i!bU^j$q^p">
+<field name="TEXT">Action</field>
+</shadow>
+</value>
+<value name="TEXT">
+<shadow type="text" id="LwX!r3824yh?fYCbK]01">
+<field name="TEXT">Turn</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</statement>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+<statement name="ELSE">
+<block type="comment" id="17)Yv:Utw0I610bU_ot=">
+<field name="COMMENT">Skystone is about one neck length away.</field>
+<next>
+<block type="telemetry_addTextData_All" id="Z=Q~#_Kk_!R8g5T+tm}$">
+<value name="KEY">
+<shadow type="text" id="plX7tuVn3*f{E%HY-{~s">
+<field name="TEXT">Distance</field>
+</shadow>
+</value>
+<value name="TEXT">
+<shadow type="text" id="`i!@cV|$Myyc!-:pG^[:">
+<field name="TEXT">Correct</field>
+</shadow>
+</value>
+<next>
+<block type="comment" id="Ps[AmE/`dkQ8s.QY}Dzv">
+<field name="COMMENT">If calculated turn power levels are small...</field>
+<next>
+<block type="controls_if" id="ESZkhnyxWMV2^C|q#^fy">
+<mutation else="1">
+</mutation>
+<value name="IF0">
+<block type="logic_compare" id="f%hKJ@4dZ6TikYVN5aCI">
+<field name="OP">LT</field>
+<value name="A">
+<block type="math_arithmetic" id="THa9:,b,R*)5gq$|Y%v;">
+<field name="OP">ADD</field>
+<value name="A">
+<shadow type="math_number" id="hHT7Y(Oy[##|ptaQzW~B">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_single" id="ua309`oQO*FoQ`G;|egw">
+<field name="OP">ABS</field>
+<value name="NUM">
+<shadow type="math_number" id=")ofeL)?Ae^5pu|=A28v|">
+<field name="NUM">9</field>
+</shadow>
+<block type="variables_get" id="a#V#cmU)`MNFf]3D1BaE">
+<field name="VAR" id=",DMI33b.Nu!-,{Djs2C@" variabletype="">LeftPower</field>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<shadow type="math_number" id="OD+5]o.K=*E1#%Ktw6`E">
+<field name="NUM">1</field>
+</shadow>
+<block type="math_single" id="cpTI*u$8S!j5,eq;k%Pd">
+<field name="OP">ABS</field>
+<value name="NUM">
+<shadow type="math_number" id="yI74VDllN(AFx]n=CQh~">
+<field name="NUM">9</field>
+</shadow>
+<block type="variables_get" id="|[TN4Umt6N#5}60M,ETL">
+<field name="VAR" id="r(EH[-A?2C^6^{9qqY{Z" variabletype="">RightPower</field>
+</block>
+</value>
+</block>
+</value>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="nM~N:*81X-=bddQL_E{q">
+<field name="NUM">0.12</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="comment" id="6`eN93*`M{LlqL1YwKsB">
+<field name="COMMENT">...robot is centered on the Skystone.</field>
+<next>
+<block type="telemetry_addTextData_All" id="e]J*MZZX3H1Q|]0l_;qb">
+<value name="KEY">
+<shadow type="text" id="G-p=E/+TaOW}umW9[iQr">
+<field name="TEXT">Action</field>
+</shadow>
+</value>
+<value name="TEXT">
+<shadow type="text" id="SzfR2xZe]mC0jV`d5@E%">
+<field name="TEXT">Motors off, hit the Skystone</field>
+</shadow>
+</value>
+<next>
+<block type="comment" id="xp-Kf8t13W4;$mUE+L-/">
+<field name="COMMENT">Turn motors off by setting power to 0.</field>
+<next>
+<block type="variables_set" id="JGM(|Jx~EUYEX^K[%f)K">
+<field name="VAR" id=",DMI33b.Nu!-,{Djs2C@" variabletype="">LeftPower</field>
+<value name="VALUE">
+<block type="math_number" id="~uLV]9j5F?xDMx#P$51E">
+<field name="NUM">0</field>
+</block>
+</value>
+<next>
+<block type="variables_set" id="U`hKQlqnam#wE}KyY|3c">
+<field name="VAR" id="r(EH[-A?2C^6^{9qqY{Z" variabletype="">RightPower</field>
+<value name="VALUE">
+<block type="math_number" id="u~,eA!xYJMP0s=FUWa;_">
+<field name="NUM">0</field>
+</block>
+</value>
+<next>
+<block type="comment" id="yRYL@-x,ILBx#:jsrn@b">
+<field name="COMMENT">Lower neck and open jaw.</field>
+<next>
+<block type="servo_setProperty_Number" id="uvt)_,.vcDN:C!$S+1a|">
+<field name="IDENTIFIER">LowerServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"LowerServo"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="xmR[p)CMz}{luA-qm?jW">
+<field name="NUM">0.5</field>
+</shadow>
+</value>
+<next>
+<block type="servo_setProperty_Number" id="GJQq8NE#_7H$1?8}lHc_">
+<field name="IDENTIFIER">UpperServo</field>
+<field name="PROP">Position</field>
+<data>{"IDENTIFIER":"UpperServo"}</data>
+<value name="VALUE">
+<shadow type="math_number" id="!~vO~JcT?f0zf},A#[Iw">
+<field name="NUM">0.5</field>
+</shadow>
+</value>
+<next>
+<block type="variables_set" id="*c+_Rr;#31g}wJ;k|c$W">
+<field name="VAR" id="LhCg3~^;6mYd;CXSAaVW" variabletype="">SkystoneFound</field>
+<value name="VALUE">
+<block type="logic_boolean" id="{Y?,qb(Tcv:P-Q%c]W9v">
+<field name="BOOL">TRUE</field>
+</block>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+<statement name="ELSE">
+<block type="comment" id="k}?UJt68^Fs3FE[hqq,:">
+<field name="COMMENT">Otherwise use current power levels to turn</field>
+<next>
+<block type="comment" id="QmKKDiNc/K11Nr0sMA[X">
+<field name="COMMENT">to better center on gold.</field>
+<next>
+<block type="telemetry_addTextData_All" id="Bki2){ZUx,yGo$rDc8oT">
+<value name="KEY">
+<shadow type="text" id="?LCsVypAvs{EjXC7DP@4">
+<field name="TEXT">Action</field>
+</shadow>
+</value>
+<value name="TEXT">
+<shadow type="text" id="X/J8R!zG)tx6Ky%w%-Z(">
+<field name="TEXT">Turn</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="telemetry_addNumericData_Number" id="mApt@(i_@?@:ioCap|$#">
+<value name="KEY">
+<shadow type="text" id="+%YFq3lz`1QH$8A:2+ld">
+<field name="TEXT">Left Power</field>
+</shadow>
+</value>
+<value name="NUMBER">
+<shadow type="math_number" id="WJ+^L_6|x=5~_!Tp@(|?">
+<field name="NUM">123</field>
+</shadow>
+<block type="variables_get" id="`%f@*NJXx!NRWt*!7{:[">
+<field name="VAR" id=",DMI33b.Nu!-,{Djs2C@" variabletype="">LeftPower</field>
+</block>
+</value>
+<next>
+<block type="telemetry_addNumericData_Number" id="M+uEF_z9!j{T.~MDDiBo">
+<value name="KEY">
+<shadow type="text" id="d*g=B`f53]_wzD2H:ZzV">
+<field name="TEXT">Right Power</field>
+</shadow>
+</value>
+<value name="NUMBER">
+<shadow type="math_number" id="WJ+^L_6|x=5~_!Tp@(|?">
+<field name="NUM">123</field>
+</shadow>
+<block type="variables_get" id=":tRJT%jFuuIM/HqB+$AS">
+<field name="VAR" id="r(EH[-A?2C^6^{9qqY{Z" variabletype="">RightPower</field>
+</block>
+</value>
+<next>
+<block type="comment" id="tr^K)HSY?E;]PP),`o30">
+<field name="COMMENT">Set power levels to get closer to Skystone.</field>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="5JT_q);01F33.HPNp~Va">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">LeftMotor</field>
+<field name="IDENTIFIER2">RightMotor</field>
+<data>{"IDENTIFIER1":"LeftMotor ", "IDENTIFIER2":"RightMotor "}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="?wjuJhS8]xA$KGp{PGHT">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="LBeE5c^Ri=]I}W1{hi%^">
+<field name="VAR" id=",DMI33b.Nu!-,{Djs2C@" variabletype="">LeftPower</field>
+</block>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="qvg[/s-Hj74%IbwK`z0L">
+<field name="NUM">1</field>
+</shadow>
+<block type="variables_get" id="J[UP{NgZ5^I$7^@HE$5n">
+<field name="VAR" id="r(EH[-A?2C^6^{9qqY{Z" variabletype="">RightPower</field>
+</block>
+</value>
+<next>
+<block type="comment" id="N(XJ?[Mu-/H:o0%.wqyH">
+<field name="COMMENT">We've found a Skystone so we don't have</field>
+<next>
+<block type="comment" id=")JAvG`Rac[+YW}|w$:6e">
+<field name="COMMENT">to look at rest of detected objects.</field>
+<next>
+<block type="comment" id="4$w;S_Vl(3oVIyfO=SRw">
+<field name="COMMENT">Break out of For-each-recognition.</field>
+<next>
+<block type="controls_flow_statements" id="VnA=(A[E5^Mrx|T?#DJk">
+<field name="FLOW">BREAK</field>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+</statement>
+<next>
+<block type="comment" id="a#{Wz4a%zoQ5PK_OdaFi">
+<field name="COMMENT">If no Skystones detected...</field>
+<next>
+<block type="controls_if" id="-I#u?})[pwhV`{jt-IrT">
+<value name="IF0">
+<block type="logic_compare" id="8RGqEuAvCGxP5U?)z%en">
+<field name="OP">EQ</field>
+<value name="A">
+<block type="variables_get" id="vQ`V+-?lxezw;`SZ390M">
+<field name="VAR" id="v^hxP@+pPM8KmtY2m+H_" variabletype="">SkystoneCount</field>
+</block>
+</value>
+<value name="B">
+<block type="math_number" id="|!,Ar(Q0b`+73{XyF$cH">
+<field name="NUM">0</field>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO0">
+<block type="telemetry_addTextData_All" id="M,e$U?X?W/b8iXUg#Uz3">
+<value name="KEY">
+<shadow type="text" id=",.sV$jwPA,v+5g!OzR:R">
+<field name="TEXT">Status</field>
+</shadow>
+</value>
+<value name="TEXT">
+<shadow type="text" id="%=yL_*#Wq|1Y0F~-m*S#">
+<field name="TEXT">No Skystone</field>
+</shadow>
+</value>
+<next>
+<block type="telemetry_addTextData_All" id="!AK;+wV4g-oLywe3w_N[">
+<value name="KEY">
+<shadow type="text" id="UMaX1/%W*bj1{YUG/yJO">
+<field name="TEXT">Action</field>
+</shadow>
+</value>
+<value name="TEXT">
+<shadow type="text" id="reb=r:sFZ?Y2H[QdWcl-">
+<field name="TEXT">Back up</field>
+</shadow>
+</value>
+<next>
+<block type="comment" id="9?4:|tc^Pu=x%`Sgy3YB">
+<field name="COMMENT">Back up slowly hoping to bring Skystone in view.</field>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="w}Qe8WzI:s7zr:|Aw.Rv">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">LeftMotor</field>
+<field name="IDENTIFIER2">RightMotor</field>
+<data>{"IDENTIFIER1":"LeftMotor ", "IDENTIFIER2":"RightMotor "}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="za]lSKi6H7|3`?!x*{{*">
+<field name="NUM">-0.1</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="q@5|o!ZuXKi[(,Y?/hpH">
+<field name="NUM">-0.1</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+<statement name="ELSE">
+<block type="comment" id="dLw59EbGd]Rg?xu_$4q_">
+<field name="COMMENT">No objects detected</field>
+<next>
+<block type="telemetry_addTextData_All" id="s9=xCDP:3hVI:`]e7_i3">
+<value name="KEY">
+<shadow type="text" id="ZU~6F|J1Su(MR]b%vdC6">
+<field name="TEXT">Status</field>
+</shadow>
+</value>
+<value name="TEXT">
+<shadow type="text" id="G|I2fK9v`{W3k;{1R%Zz">
+<field name="TEXT">No objects detected</field>
+</shadow>
+</value>
+<next>
+<block type="telemetry_addTextData_All" id="#8^=uw7HIsJ[Vtx]~3|P">
+<value name="KEY">
+<shadow type="text" id="#kbkXPHvc^6#Y+%gk$`!">
+<field name="TEXT">Action</field>
+</shadow>
+</value>
+<value name="TEXT">
+<shadow type="text" id="[8.!NduQQ=HaCy-J)6(n">
+<field name="TEXT">Back up</field>
+</shadow>
+</value>
+<next>
+<block type="comment" id="QQTb+s^#f,%FpT.O^@Nl">
+<field name="COMMENT">Back up slowly hoping to bring objects in view.</field>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="w($yY4`O!X2$Oo]]AjN6">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">LeftMotor</field>
+<field name="IDENTIFIER2">RightMotor</field>
+<data>{"IDENTIFIER1":"LeftMotor ", "IDENTIFIER2":"RightMotor "}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="a`0EdeV|$Wr:WcXStJrc">
+<field name="NUM">-0.1</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="o7man?7D$6!uHUqjNS2J">
+<field name="NUM">-0.1</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="telemetry_update" id="B,urWVCKp=;NwspwJp;j">
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+<next>
+<block type="comment" id="Ghg^my^d=Lk/KPP$bB=h">
+<field name="COMMENT">Skystone found, time is up or stop was requested.</field>
+<next>
+<block type="tfodSkyStone_deactivate" id="}cb)z(}5ck@3iX0BYrnj">
+<next>
+<block type="dcMotor_setDualProperty_Number" id=".!l1Ts?Z4:|Aeu2%8=/c">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">LeftMotor</field>
+<field name="IDENTIFIER2">RightMotor</field>
+<data>{"IDENTIFIER1":"LeftMotor ", "IDENTIFIER2":"RightMotor "}</data>
+<value name="VALUE1">
+<shadow type="math_number" id=":=(OaW%fHrjRCo]TI[Pa">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id=";6CNG)ALNqk|FJ;^K%!)">
+<field name="NUM">0</field>
+</shadow>
+</value>
+<next>
+<block type="comment" id="Q,df^tV-x`|PB{uT{uy!">
+<field name="COMMENT">Pause to let driver station to see last telemetry.</field>
+<next>
+<block type="linearOpMode_sleep_Number" id="h2Nt*!#Ia+?`Y1CeCsIv">
+<value name="MILLISECONDS">
+<shadow type="math_number" id="opxti17tM+VAGt=5`,r:">
+<field name="NUM">2000</field>
+</shadow>
+</value>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+</xml><?xml version='1.0' encoding='UTF-8' standalone='yes' ?><Extra><OpModeMeta flavor="AUTONOMOUS" group="" /><Enabled value="false" /></Extra>

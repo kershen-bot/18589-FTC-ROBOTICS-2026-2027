@@ -1,0 +1,570 @@
+<xml xmlns="https://developers.google.com/blockly/xml">
+<variables>
+<variable id="%gTO:]Y:Sq6`.aLX=K:^">start</variable>
+</variables>
+<block type="procedures_defnoreturn" id="WtpyD@tEu+EoY=P9iY,D" deletable="false" x="183" y="76">
+<field name="NAME">runOpMode</field>
+<comment pinned="false" h="45" w="532">This function is executed when this Op Mode is selected from the Driver Station.</comment>
+<statement name="STACK">
+<block type="comment" id="Lc#BFtj*NTB48YL;eBl.">
+<field name="COMMENT">Put initialization blocks here.</field>
+<next>
+<block type="dcMotor_setProperty_Direction" id="x@f5nyeU1ai}z[_/IrLh">
+<field name="IDENTIFIER">BLAsDcMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"BL","block_warning_hidden":true}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id="anMWG_s4g:qaA%(m41S=">
+<field name="DIRECTION">REVERSE</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setProperty_Direction" id="(0`sR.jo|?e6@6UflV_W">
+<field name="IDENTIFIER">FLAsDcMotor</field>
+<field name="PROP">Direction</field>
+<data>{"IDENTIFIER":"FL","block_warning_hidden":true}</data>
+<value name="VALUE">
+<shadow type="dcMotor_typedEnum_direction" id="Y`L%)Azcys|hu2TRT8Wz">
+<field name="DIRECTION">REVERSE</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_ZeroPowerBehavior" id="RFFvKIj.PYFiA+xC.T#/">
+<field name="PROP">ZeroPowerBehavior</field>
+<field name="IDENTIFIER1">BLAsDcMotor</field>
+<field name="IDENTIFIER2">BRAsDcMotor</field>
+<data>{"IDENTIFIER1":"BL","IDENTIFIER2":"BR","block_warning_hidden":true}</data>
+<value name="VALUE1">
+<shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="7hd9f^$h5B=6l[Y/Z8dk">
+<field name="ZERO_POWER_BEHAVIOR">BRAKE</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="x0thuvg5+A=shld~sN{Q">
+<field name="ZERO_POWER_BEHAVIOR">BRAKE</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_ZeroPowerBehavior" id="^ytE6n{!|%J7DNCucUO[">
+<field name="PROP">ZeroPowerBehavior</field>
+<field name="IDENTIFIER1">FLAsDcMotor</field>
+<field name="IDENTIFIER2">FRAsDcMotor</field>
+<data>{"IDENTIFIER1":"FL","IDENTIFIER2":"FR","block_warning_hidden":true}</data>
+<value name="VALUE1">
+<shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="r3ZlHVXy?cV@1r-7u{gv">
+<field name="ZERO_POWER_BEHAVIOR">BRAKE</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="dcMotor_typedEnum_zeroPowerBehavior" id="zjW$|%TJ$8-ttbrFD7x4">
+<field name="ZERO_POWER_BEHAVIOR">BRAKE</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_RunMode" id="b$pOktLk?-.o3FK.ygDN">
+<field name="PROP">Mode</field>
+<field name="IDENTIFIER1">BLAsDcMotor</field>
+<field name="IDENTIFIER2">BRAsDcMotor</field>
+<data>{"IDENTIFIER1":"BL","IDENTIFIER2":"BR","block_warning_hidden":true}</data>
+<value name="VALUE1">
+<shadow type="dcMotor_typedEnum_runMode" id="n,5*gpm%?Lr6X!ea$OQ?">
+<field name="RUN_MODE">STOP_AND_RESET_ENCODER</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="dcMotor_typedEnum_runMode" id="[n;o?s,Q?8lq)(yF`p0q">
+<field name="RUN_MODE">STOP_AND_RESET_ENCODER</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_RunMode" id="^?LstkhPc[.!kbe];4W6">
+<field name="PROP">Mode</field>
+<field name="IDENTIFIER1">FLAsDcMotor</field>
+<field name="IDENTIFIER2">FRAsDcMotor</field>
+<data>{"IDENTIFIER1":"FL","IDENTIFIER2":"FR","block_warning_hidden":true}</data>
+<value name="VALUE1">
+<shadow type="dcMotor_typedEnum_runMode" id="KE9as}*VW5$3iNiy^ESw">
+<field name="RUN_MODE">STOP_AND_RESET_ENCODER</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="dcMotor_typedEnum_runMode" id="Ge?:Za|)G-/7?1=#l-Mj">
+<field name="RUN_MODE">STOP_AND_RESET_ENCODER</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_RunMode" id="1kIXU!nTmb[u,#@4u?,y">
+<field name="PROP">Mode</field>
+<field name="IDENTIFIER1">BLAsDcMotor</field>
+<field name="IDENTIFIER2">BRAsDcMotor</field>
+<data>{"IDENTIFIER1":"BL","IDENTIFIER2":"BR","block_warning_hidden":true}</data>
+<value name="VALUE1">
+<shadow type="dcMotor_typedEnum_runMode" id="Jx+Z3]cWP]#;R:8UUW[A">
+<field name="RUN_MODE">RUN_USING_ENCODER</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="dcMotor_typedEnum_runMode" id="sT46rO!6HoZ]W:fo9I1c">
+<field name="RUN_MODE">RUN_USING_ENCODER</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_RunMode" id="w]dal0F*Vi$)%]x01ebS">
+<field name="PROP">Mode</field>
+<field name="IDENTIFIER1">FLAsDcMotor</field>
+<field name="IDENTIFIER2">FRAsDcMotor</field>
+<data>{"IDENTIFIER1":"FL","IDENTIFIER2":"FR","block_warning_hidden":true}</data>
+<value name="VALUE1">
+<shadow type="dcMotor_typedEnum_runMode" id="HLb`u;/vmA(7`gr}e^6N">
+<field name="RUN_MODE">RUN_USING_ENCODER</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="dcMotor_typedEnum_runMode" id="Olk?::unF)`GRqvaAwWo">
+<field name="RUN_MODE">RUN_USING_ENCODER</field>
+</shadow>
+</value>
+<next>
+<block type="linearOpMode_waitForStart" id=":`$wN_ci`O;o6P0~.(+g">
+<next>
+<block type="controls_whileUntil" id="^0Kagy/e+Ea{rbZPv2G6">
+<field name="MODE">WHILE</field>
+<value name="BOOL">
+<block type="linearOpMode_opModeIsActive" id="e)cr{!2VIET83s,JWC.="/>
+</value>
+<statement name="DO">
+<block type="comment" id="Jh/;L$n@JuX8AQJDFCul">
+<field name="COMMENT">Put loop blocks here.</field>
+<next>
+<block type="dcMotor_setDualProperty_RunMode" id="6GqE}nTM3%vDm,vCuV0M">
+<field name="PROP">Mode</field>
+<field name="IDENTIFIER1">FLAsDcMotor</field>
+<field name="IDENTIFIER2">FRAsDcMotor</field>
+<data>{"IDENTIFIER1":"FL","IDENTIFIER2":"FR","block_warning_hidden":true}</data>
+<value name="VALUE1">
+<shadow type="dcMotor_typedEnum_runMode" id="/Hjvq^E@]sY[c`}+bR(_">
+<field name="RUN_MODE">STOP_AND_RESET_ENCODER</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="dcMotor_typedEnum_runMode" id="4X-j}spB0|R.+g%y-ZrG">
+<field name="RUN_MODE">STOP_AND_RESET_ENCODER</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_RunMode" id="End%v;XW/d@E4}c^;:rC">
+<field name="PROP">Mode</field>
+<field name="IDENTIFIER1">BLAsDcMotor</field>
+<field name="IDENTIFIER2">BRAsDcMotor</field>
+<data>{"IDENTIFIER1":"BL","IDENTIFIER2":"BR","block_warning_hidden":true}</data>
+<value name="VALUE1">
+<shadow type="dcMotor_typedEnum_runMode" id="0fop#ujHw8%Wj=sXqhOh">
+<field name="RUN_MODE">STOP_AND_RESET_ENCODER</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="dcMotor_typedEnum_runMode" id="~0rpYGZGSHf3.7,R/aI`">
+<field name="RUN_MODE">STOP_AND_RESET_ENCODER</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_RunMode" id="N!2NK::9=*+ii,:Pt*by">
+<field name="PROP">Mode</field>
+<field name="IDENTIFIER1">BLAsDcMotor</field>
+<field name="IDENTIFIER2">BRAsDcMotor</field>
+<data>{"IDENTIFIER1":"BL","IDENTIFIER2":"BR","block_warning_hidden":true}</data>
+<value name="VALUE1">
+<shadow type="dcMotor_typedEnum_runMode" id="x/T%B%odzfJ+iemU$)+J">
+<field name="RUN_MODE">RUN_TO_POSITION</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="dcMotor_typedEnum_runMode" id="f[{asEP./t:GuWJ36u74">
+<field name="RUN_MODE">RUN_TO_POSITION</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_RunMode" id="E(v4JHL6g]NFO|/PMpmg">
+<field name="PROP">Mode</field>
+<field name="IDENTIFIER1">FLAsDcMotor</field>
+<field name="IDENTIFIER2">FRAsDcMotor</field>
+<data>{"IDENTIFIER1":"FL","IDENTIFIER2":"FR","block_warning_hidden":true}</data>
+<value name="VALUE1">
+<shadow type="dcMotor_typedEnum_runMode" id=".q5{`SKZi[++Pa!T7kK4">
+<field name="RUN_MODE">RUN_TO_POSITION</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="dcMotor_typedEnum_runMode" id="]nF?H]FH=$zljwpG`+rI">
+<field name="RUN_MODE">RUN_TO_POSITION</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="^{9`dQF}AC@-cVb_9/h$">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">BLAsDcMotor</field>
+<field name="IDENTIFIER2">BRAsDcMotor</field>
+<data>{"IDENTIFIER1":"BL","IDENTIFIER2":"BR","block_warning_hidden":true}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="}C;m}gg)d)e.Dh#dr3,s">
+<field name="NUM">0.5</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id=";I_hA{MKy}MF{5.3/fxz">
+<field name="NUM">0.5</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id=".%OyeuAU_n.:^H[KuEen">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">FLAsDcMotor</field>
+<field name="IDENTIFIER2">FRAsDcMotor</field>
+<data>{"IDENTIFIER1":"FL","IDENTIFIER2":"FR","block_warning_hidden":true}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="UMy76@sjZ]^Sk0XImcZ,">
+<field name="NUM">0.5</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="td[T9@S++sF~TN(nO)0h">
+<field name="NUM">0.5</field>
+</shadow>
+</value>
+<next>
+<block type="procedures_callnoreturn" id="^In|o{-.*eSqE`R6lFv=">
+<mutation name="Run Motors"/>
+<next>
+<block type="variables_set" id="=8k@Vi^LBtoh5zn#xxLd">
+<field name="VAR" id="%gTO:]Y:Sq6`.aLX=K:^">start</field>
+<value name="VALUE">
+<block type="math_number" id="uChj7V:#v#0ipy1h]t*q">
+<field name="NUM">1400</field>
+</block>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="C5Wl,VUtV}z@g#8jDR|t">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">BLAsDcMotor</field>
+<field name="IDENTIFIER2">BRAsDcMotor</field>
+<data>{"IDENTIFIER1":"BL","IDENTIFIER2":"BR","block_warning_hidden":true}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="ZyShPizmSN=(9cI{/CK[">
+<field name="NUM">0.5</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="m78bcxg.acYX.?oL*+bZ">
+<field name="NUM">0.5</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="wYm~ay-)5T]r4v9D^:tC">
+<field name="PROP">Power</field>
+<field name="IDENTIFIER1">FLAsDcMotor</field>
+<field name="IDENTIFIER2">FRAsDcMotor</field>
+<data>{"IDENTIFIER1":"FL","IDENTIFIER2":"FR","block_warning_hidden":true}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="nvIpU;YI-zMj#QM`:i/x">
+<field name="NUM">0.5</field>
+</shadow>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="mb8gg8dY1auN6ev6=#7*">
+<field name="NUM">0.5</field>
+</shadow>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="|ZXeu3)vTHSyV5t8,P)k">
+<field name="PROP">TargetPosition</field>
+<field name="IDENTIFIER1">BLAsDcMotor</field>
+<field name="IDENTIFIER2">BRAsDcMotor</field>
+<data>{"IDENTIFIER1":"BL","IDENTIFIER2":"BR","block_warning_hidden":true}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="9g0}rKzeOH;s0k[af1h^">
+<field name="NUM">0</field>
+</shadow>
+<block type="variables_get" id="}vU])=t@o:6V)!TyDx]j">
+<field name="VAR" id="%gTO:]Y:Sq6`.aLX=K:^">start</field>
+</block>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="0Cm9;9`/)6-}G$~[V~eq">
+<field name="NUM">0</field>
+</shadow>
+<block type="math_single" id="hv+=JE~lf1v{8v;EbR+x">
+<field name="OP">NEG</field>
+<value name="NUM">
+<shadow type="math_number" id="0},K`Rot|t~P/oLxx-KQ">
+<field name="NUM">9</field>
+</shadow>
+<block type="variables_get" id="Qg#.V[q^1q}Q5YY{TMmx">
+<field name="VAR" id="%gTO:]Y:Sq6`.aLX=K:^">start</field>
+</block>
+</value>
+</block>
+</value>
+<next>
+<block type="dcMotor_setDualProperty_Number" id="aS71v40BY*YO2+eY)I/)">
+<field name="PROP">TargetPosition</field>
+<field name="IDENTIFIER1">FLAsDcMotor</field>
+<field name="IDENTIFIER2">FRAsDcMotor</field>
+<data>{"IDENTIFIER1":"FL","IDENTIFIER2":"FR","block_warning_hidden":true}</data>
+<value name="VALUE1">
+<shadow type="math_number" id="Tve9bV6$5Vcs[g[M)bU@">
+<field name="NUM">0</field>
+</shadow>
+<block type="math_single" id="~p]WXh@?$yQHQv3[Dhz@">
+<field name="OP">NEG</field>
+<value name="NUM">
+<shadow type="math_number">
+<field name="NUM">9</field>
+</shadow>
+<block type="variables_get" id="R;T_*akVs4m0x,D8N#+(">
+<field name="VAR" id="%gTO:]Y:Sq6`.aLX=K:^">start</field>
+</block>
+</value>
+</block>
+</value>
+<value name="VALUE2">
+<shadow type="math_number" id="B5PxDe~zX)6]bL7?Xq=e">
+<field name="NUM">0</field>
+</shadow>
+<block type="variables_get" id="ZnLmHDCZNLC.DgnH`}?{">
+<field name="VAR" id="%gTO:]Y:Sq6`.aLX=K:^">start</field>
+</block>
+</value>
+<next>
+<block type="controls_flow_statements" id="zyP!A*~*Ap;arm=Pf*/^">
+<field name="FLOW">BREAK</field>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+<block type="procedures_defnoreturn" id="$9,6eukU{=|70~@NAg|+" x="852" y="537">
+<field name="NAME">Run Motors</field>
+<comment pinned="false" h="80" w="160">Describe this function...</comment>
+<statement name="STACK">
+<block type="controls_whileUntil" id=",`,}AC-(j=d:QxLV(~i:">
+<field name="MODE">UNTIL</field>
+<value name="BOOL">
+<block type="logic_negate" id="K^.v.f=qO@?kYV0{J-=*">
+<value name="BOOL">
+<block type="dcMotor_isBusy" id="k0JU2_oYF6{3]QqI)gRZ">
+<field name="IDENTIFIER">FRAsDcMotor</field>
+<data>{"IDENTIFIER":"FR","block_warning_hidden":true}</data>
+</block>
+</value>
+</block>
+</value>
+<statement name="DO">
+<block type="comment" id="p-k6Cx;R0SQy:v[Nx.Yx">
+<field name="COMMENT">Put loop blocks here.</field>
+<next>
+<block type="telemetry_addNumericData_Number" id="ibBilf41x[@/dg$2h5e*">
+<value name="KEY">
+<shadow type="text" id="(H1rWN0DHsx/k4l:!C@x">
+<field name="TEXT">BR Power</field>
+</shadow>
+</value>
+<value name="NUMBER">
+<shadow type="math_number">
+<field name="NUM">123</field>
+</shadow>
+<block type="dcMotor_getProperty_Number" id="wIcmGN8J.B0G[d@Hy#o=">
+<field name="IDENTIFIER">BRAsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"BR","block_warning_hidden":true}</data>
+</block>
+</value>
+<next>
+<block type="telemetry_addNumericData_Number" id="~RbChwEBFM.~anNlk|XV">
+<value name="KEY">
+<shadow type="text" id="+7Y)?:YJUBAP}*q:|lZh">
+<field name="TEXT">BL Power</field>
+</shadow>
+</value>
+<value name="NUMBER">
+<shadow type="math_number">
+<field name="NUM">123</field>
+</shadow>
+<block type="dcMotor_getProperty_Number" id="^ZsV~!UvTza-s)1HGUjs">
+<field name="IDENTIFIER">BLAsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"BL","block_warning_hidden":true}</data>
+</block>
+</value>
+<next>
+<block type="telemetry_addNumericData_Number" id="yh94.B#g+pjV_jl8OUxA">
+<value name="KEY">
+<shadow type="text" id="}0XY8?aq_F|:3k`nj`vE">
+<field name="TEXT">BR Power</field>
+</shadow>
+</value>
+<value name="NUMBER">
+<shadow type="math_number">
+<field name="NUM">123</field>
+</shadow>
+<block type="dcMotor_getProperty_Number" id="7j`HCd2#a=_G{^an}_ha">
+<field name="IDENTIFIER">FLAsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"FL","block_warning_hidden":true}</data>
+</block>
+</value>
+<next>
+<block type="telemetry_addNumericData_Number" id="N7-6lHFJ/B#MBd!#`c(1">
+<value name="KEY">
+<shadow type="text" id="qwrzIbT`S`AeR5,)t52I">
+<field name="TEXT">BR Power</field>
+</shadow>
+</value>
+<value name="NUMBER">
+<shadow type="math_number">
+<field name="NUM">123</field>
+</shadow>
+<block type="dcMotor_getProperty_Number" id="fjZ=[pw/N5x6!xCuCZ*`">
+<field name="IDENTIFIER">FRAsDcMotor</field>
+<field name="PROP">Power</field>
+<data>{"IDENTIFIER":"FR","block_warning_hidden":true}</data>
+</block>
+</value>
+<next>
+<block type="telemetry_addTextData_All" id="%Rn_E[1bfPonXYtcx_S!">
+<value name="KEY">
+<shadow type="text" id="F?O{O7{(:.OvxhHd:sd)">
+<field name="TEXT">FR pos</field>
+</shadow>
+</value>
+<value name="TEXT">
+<shadow type="text">
+<field name="TEXT">text</field>
+</shadow>
+<block type="dcMotor_getProperty_Number" id="O!Amfc/z7;ccfa9u*KxF">
+<field name="IDENTIFIER">FRAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"FR","block_warning_hidden":true}</data>
+</block>
+</value>
+<next>
+<block type="telemetry_addTextData_All" id="sE+lKd+Pn_Le)xS/^{qv">
+<value name="KEY">
+<shadow type="text" id="NrUUzYx`i5CG0c_]`:PH">
+<field name="TEXT">FL pos</field>
+</shadow>
+</value>
+<value name="TEXT">
+<shadow type="text">
+<field name="TEXT">text</field>
+</shadow>
+<block type="dcMotor_getProperty_Number" id="UZL;k2%B;BU:X$jn3,lq">
+<field name="IDENTIFIER">FLAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"FL","block_warning_hidden":true}</data>
+</block>
+</value>
+<next>
+<block type="telemetry_addTextData_All" id="AcSCufayO#mOQTdTIh9v">
+<value name="KEY">
+<shadow type="text" id="{Od$B.~0FfIj^N+ZvlBg">
+<field name="TEXT">BR pos</field>
+</shadow>
+</value>
+<value name="TEXT">
+<shadow type="text">
+<field name="TEXT">text</field>
+</shadow>
+<block type="dcMotor_getProperty_Number" id="~.t/lf]AvReowV|K@M6l">
+<field name="IDENTIFIER">BRAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"BR","block_warning_hidden":true}</data>
+</block>
+</value>
+<next>
+<block type="telemetry_addTextData_All" id="gMod|EC)3/hPa6KDN?/s">
+<value name="KEY">
+<shadow type="text" id="t~LY9nc@g[4.4*Fz=q@O">
+<field name="TEXT">BL pos</field>
+</shadow>
+</value>
+<value name="TEXT">
+<shadow type="text">
+<field name="TEXT">text</field>
+</shadow>
+<block type="dcMotor_getProperty_Number" id="^IrvW(^$aSe[LX!:Ed^M">
+<field name="IDENTIFIER">BLAsDcMotor</field>
+<field name="PROP">CurrentPosition</field>
+<data>{"IDENTIFIER":"BL","block_warning_hidden":true}</data>
+</block>
+</value>
+<next>
+<block type="telemetry_update" id="/qcTk.Lux(Gez/}gmi97"/>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</next>
+</block>
+</statement>
+</block>
+</statement>
+</block>
+</xml><?xml version='1.0' encoding='UTF-8' standalone='yes' ?><Extra><OpModeMeta flavor="AUTONOMOUS" group="" /><Enabled value="false" /></Extra>
