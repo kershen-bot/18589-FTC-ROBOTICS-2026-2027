@@ -37,3 +37,7 @@ CNC the acrylic school logo
 <img width="6048" height="8064" alt="Image_1F9D0255-5F8F-48AF-80B5-E1C94BC064CF" src="https://github.com/user-attachments/assets/9871236b-1707-44fc-bbd0-dbc722ea54b8" />
 <img width="6048" height="8064" alt="Image_D9489D7B-AF59-450C-BD13-F6367BC20785" src="https://github.com/user-attachments/assets/94e05316-f159-4d81-92cb-422d1c72efc6" />
 
+
+Making a coin version
+<img width="1445" height="722" alt="image" src="https://github.com/user-attachments/assets/90aa2282-595a-410c-a45f-a6ff3f5e7d35" />
+
