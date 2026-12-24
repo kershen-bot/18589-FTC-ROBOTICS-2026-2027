@@ -11,7 +11,6 @@ journey. There are two major robots that we worked on from 2026 to 2027: Nebula 
 
 Image Description: This image shows our robot. This robot is the regular starter bot we modified by removing all the bending plastic parts and replacing them with 3D-printed parts; the windmill servo is also 3D-printed, and the ramp and hood are too. The metal sheets are for the ball to fall into the robot, and they will be funnelled into the center.
 
-
 Block  Code: For this robot, we have a version of the code that drives, shoots, and intakes normally, but it's not the standard starter bot code. Most of this code is custom, but the drive code is from a previous robot from 2025-2026
 
 Java Code
@@ -26,8 +25,7 @@ Image Description
 Block  Code 
 
 Java Code
-  The main code of Nebula II is coded in Java because AI (like Claude and Anigravity) can code more easily with that language instead of a  low-level language that humans can understand, which is blocks.
-
+The main code of Nebula II is coded in Java because AI (like Claude and Anigravity) can code more easily with that language instead of a  low-level language that humans can understand, which is blocks.
 
 TeleOp_V1_Daniel TO TeleOp_V85_Daniel is a TeleOp code made by Daniel LASTNAME and Claude. These codes have three different versions: Driver Centric, Field Centric, and Normal. Driver Centric is when you drive the robot in your view.
 
@@ -36,7 +34,10 @@ TeleOp_Limelight_V1_Daniel TO Current
 
 # CNC machine 
 
+The machine we used is the  Carvera Desktop CNC Machine. We used the CNC machine to machine metal, wood, and plastic; etch wood; and manufacture a PCB. 
+<img width="708" height="610" alt="Screen Shot 2026-12-24 at 11 25 10 AM" src="https://github.com/user-attachments/assets/a1a10484-2dc8-4699-9517-7c87aa8444aa" />
 
+The first project that we made is the LED light from the default project and the part that came in the box. https://wiki.makera.com/en/carvera/manual/led-light. We first went and milled the PCB () and then we soldered it togethere will all of the parts; after that we milled the ABS blocket
 
 
 
