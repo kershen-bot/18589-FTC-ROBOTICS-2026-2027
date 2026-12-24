@@ -1,6 +1,6 @@
 
 
-#Wednesday, December 23rd, 2026
+# Wednesday, December 23rd, 2026
 
 We drilled a hole in the mounting hardware and burned our hands with the aluminum and the WD 40 
 Kenzo made a diagonal hole in the mounting hardware, so the screw were misaligned 
