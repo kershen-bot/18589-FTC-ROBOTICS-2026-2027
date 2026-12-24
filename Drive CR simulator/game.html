@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Drive CR</title>
+<meta name="claude:search" content="BIOBUZZ robot simulator: load your own auto and TeleOp Java files and run a full match">
+<style>html,body{margin:0;height:100%;background:#1e2220;overflow:hidden}canvas{position:fixed;left:0;top:0;display:block}#hud{pointer-events:none}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ddd;font:bold 22px "Courier New",Courier,monospace;background:#1e2220;gap:10px}
+#load small{font-size:15px;color:#aab}</style>
+<div id=load><div>Loading...</div><small id=lm>starting</small><small>The robot and the field usually take 5 to 20 s.</small></div>
+<canvas id=c></canvas><canvas id=hud></canvas>
+<div id=err style="display:none;position:fixed;left:8px;right:8px;bottom:8px;max-height:45%;overflow:auto;background:#3a1514;color:#ffd9d4;border:1px solid #a33;border-radius:8px;padding:10px 14px;font:13px 'Courier New',monospace;white-space:pre-wrap;z-index:99"></div>
+<script>
+(function(){var box=document.getElementById('err');function show(m){box.style.display='block';box.textContent=(box.textContent?box.textContent+'\n\n':'The game hit an error (please send a screenshot of this box):\n')+m;}
+window.addEventListener('error',function(e){if(e.target&&e.target.tagName==='SCRIPT'&&!window.__ready)show('A file of this page did not download. Check the connection and reload the page.');},true);
+window.addEventListener('error',function(e){show((e.message||'error')+(e.error&&e.error.stack?'\n'+e.error.stack.slice(0,900):'')+'\n@ '+(e.filename||'')+':'+(e.lineno||''));});
+window.addEventListener('unhandledrejection',function(e){var r=e.reason;show('promise: '+(r&&r.stack?r.stack.slice(0,900):String(r)));});
+window.__showErr=show;
+// load watchdog: a JavaScript file that fails to download stops the whole page without any error event, so check after 90 s
+setTimeout(function(){if(window.__ready)return;var lm=document.getElementById('lm');show('Still loading after 90 s (last step: '+(lm?lm.textContent:'?')+'). A file may have failed to download: check the connection and reload. On a phone, close other tabs first.');},90000);
+})();
+</script>
+<script type=module src=./src/main.js></script>
+
+</body></html>
