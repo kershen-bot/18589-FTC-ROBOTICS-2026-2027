@@ -38,6 +38,38 @@ CNC the acrylic school logo
 <img width="6048" height="8064" alt="Image_D9489D7B-AF59-450C-BD13-F6367BC20785" src="https://github.com/user-attachments/assets/94e05316-f159-4d81-92cb-422d1c72efc6" />
 
 
-Making a coin version
+
+Making a coin version of the school logo with Claude before making the coin with the metal 
 <img width="1445" height="722" alt="image" src="https://github.com/user-attachments/assets/90aa2282-595a-410c-a45f-a6ff3f5e7d35" />
+
+We made a PCB, but we prompted Claude to use the wrong bit, so the traces are correct, but the holes are way too big 
+<img width="4032" height="3024" alt="Image_1B32CB35-8B61-4C97-97EB-18411D50749B" src="https://github.com/user-attachments/assets/f55d9374-cba3-4510-9748-792de89e972a" />
+<img width="3024" height="4032" alt="Image_9546DE38-30EB-47D3-A830-C256F05E8F84" src="https://github.com/user-attachments/assets/13c70f28-3ac0-4b15-ad25-55b42351fccc" />
+
+We made an air purifier for a soldering station
+<img width="720" height="480" alt="Photo on 2026-12-23 at 6 13 PM" src="https://github.com/user-attachments/assets/c4ac71d2-3127-4e1e-ad7b-18094643bc52" />
+<img width="720" height="480" alt="Photo on 2026-12-23 at 6 13 PM #4" src="https://github.com/user-attachments/assets/12d84fa8-d6ff-4b23-87bb-4efc61520f55" />
+<img width="720" height="480" alt="Photo on 2026-12-23 at 6 13 PM #3" src="https://github.com/user-attachments/assets/5c92cb23-308d-40b6-8601-6761413f469a" />
+<img width="720" height="480" alt="Photo on 2026-12-23 at 6 13 PM #2" src="https://github.com/user-attachments/assets/41a595b4-1d37-4083-8ca5-40ed3473bbfa" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
