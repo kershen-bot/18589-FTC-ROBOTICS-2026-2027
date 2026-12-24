@@ -3,17 +3,19 @@
 This repo is subject to change over time, and it will not be maintained after the year 2027. 
 
 This repo documents the 18589 FTC Robotics team's journey during the years of 2026-2027.
-journey. There are two major robots that we worked on from 2026-2027: Nebula, Nebula II 
+journey. There are two major robots that we worked on from 2026 to 2027: Nebula and Nebula II 
 
 # Nebula
 
 <img width="1600" height="1200" alt="Nebula" src="https://github.com/user-attachments/assets/e669a276-2ba3-40f0-b49a-9a35937f6c6d" />
 
-Image Description 
+Image Description :
+  This image shows our robot. This robot is the regular starter bot we modified by removing all the bending plastic parts and replacing them with 3D-printed parts; the windmill servo is also 3D-printed, and the ramp and hood are too. The metal sheets are for the ball to fall into the robot, and they will be funnelled into the center.
 
 Block  Code 
-
+  For this robot, we have a version of the code that drives, shoots, and intakes normally, but it's not the standard starter bot code. Most of this code is custom, but the drive code is from a previous robot from 2025-2026
 Java Code
+  There are two different versions of the code.
 
 # Nebula II
 
@@ -24,7 +26,7 @@ Image Description
 Block  Code 
 
 Java Code
-The main code of Nebula II is coded in Java because AI (like Claude and Anigravity) can code more easily with that laungauge isntead on a  low-level language that humans can understand withc is blocks.
+  The main code of Nebula II is coded in Java because AI (like Claude and Anigravity) can code more easily with that laungauge isntead on a  low-level language that humans can understand withc is blocks.
 
 
 TeleOp_V1_Daniel TO TeleOp_V85_Daniel is a TeleOp code made by Daniel LASTNAME and Claude. These codes have three different versions: Driver Centric, Field Centric, and Normal. Driver Centric is when you drive the robot in your view.
