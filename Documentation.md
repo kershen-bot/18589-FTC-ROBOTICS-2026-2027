@@ -52,8 +52,9 @@ We made an air purifier for a soldering station
 <img width="720" height="480" alt="Photo on 2026-12-23 at 6 13 PM #3" src="https://github.com/user-attachments/assets/5c92cb23-308d-40b6-8601-6761413f469a" />
 <img width="720" height="480" alt="Photo on 2026-12-23 at 6 13 PM #2" src="https://github.com/user-attachments/assets/41a595b4-1d37-4083-8ca5-40ed3473bbfa" />
 
-
-
+We made a 3x3 Macro pad power by a esp 32 super mini.
+<img width="3024" height="4032" alt="Image_AD39308C-78FA-4B30-8F49-678DCAEF1A73" src="https://github.com/user-attachments/assets/2694bdbe-2596-41d3-a3f9-9a33e75e3ecb" />
+The first pcb version we made the trace were good but when we drilled the hole the gcode specifed the wrond bit and drilled to big into the pcb 
 
 
 
