@@ -37,7 +37,5 @@ TeleOp_Limelight_V1_Daniel TO Current
 The machine we used is the  Carvera Desktop CNC Machine. We used the CNC machine to machine metal, wood, and plastic; etch wood; and manufacture a PCB. 
 <img width="708" height="610" alt="Screen Shot 2026-12-24 at 11 25 10 AM" src="https://github.com/user-attachments/assets/a1a10484-2dc8-4699-9517-7c87aa8444aa" />
 
-The first project that we made is the LED light from the default project and the part that came in the box. https://wiki.makera.com/en/carvera/manual/led-light. We first went and milled the PCB () and then we soldered it togethere will all of the parts; after that we milled the ABS blocket
-
-
-
+The first project that we made is the LED light from the default project and the part that came in the box. https://wiki.makera.com/en/carvera/manual/led-light. We first went and milled the PCB (1.5mm FS4 (https://global.makera.com/en-ca/products/1-5mm-blank-pcb-boards-1?_pos=1&_sid=77d54da73&_ss=r)) and then we soldered it together with all of the parts; after that, we milled the ABS block. The ABS block ended up ruining the rubber flaps, moving them up. And we tore down most of the CNC machine, and it did not make a difference. Before and after, to this day,  the rubber squeaks up. Then we started to mill the acrylic block (https://global.makera.com/en-ca/products/clear-acrylic-sheet-plate?_pos=1&_psq=acryli&_psid=c3746fb3b&_ss=e) and instead of using the default Marvera Carvara logo we used Claude to design a new top, and we milled  out the logo; after a few days, we milled it out and here is the finished product.
+<img width="6048" height="8064" alt="Image_8D165290-8F93-4916-87A0-16D71C50B8C7" src="https://github.com/user-attachments/assets/53e53af1-a7bd-4aed-ae67-456dacc299ae" />
