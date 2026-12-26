@@ -3,7 +3,7 @@
 This repo is subject to change over time, and it will not be maintained after the year 2027. 
 
 This repo documents the 18589 FTC Robotics team's journey during the years of 2026-2027.
-journey. There are two major robots that we worked on from 2026 to 2027: Nebula and Nebula II 
+journey. There are two major robots that we worked on from 2026 to 2027: Nebula and Nebula II. 
 
 # Nebula
 
@@ -45,3 +45,6 @@ The first project that we made is the LED light from the default project and the
 
 
 # Artificial Intelligence Use In FTC
+
+# Matches & What Happened 
+
