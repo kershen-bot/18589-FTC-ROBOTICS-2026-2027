@@ -46,10 +46,24 @@ The first project that we made is the LED light from the default project and the
 
 # Artificial Intelligence Use In FTC
 
-# Matches & What Happened 
+# First scrimmage (November 14, 2026, at Saint Patrick Secondary School)
 
 The first scrimmage (an informal practice match) we went to was on November 14, 2026, at Saint Patrick Secondary School. We went with Nebula (our first robot during robotics) with no auto in our matches, not even a basic one.
 
-In our first match, we had no auto, our team color was red, and our robot was in the way of another robot (TEAM NUMBER) and we got pushed back during TeleOp our robots conrolle hub power connection got unplugged but our first thoughts were the battery was dead, it ended up power on but it emmitettly turned of , then i turn on for a 2 second then just died and we lost 35 red to 53 blue.
+In our first match of the day, we had no auto, our team colour was red, and our robot was in the way of another robot (TEAM NUMBER) and we got pushed back during TeleOp. Our robot's control hub power connection got unplugged but our first thoughts were the battery was dead, it ended up power on but it immediately turned off; then it turned on for 2 seconds, then just died and we lost 35 red to 53 blue.
+
+<img width="320" height="240" alt="20261114_153335 Small" src="https://github.com/user-attachments/assets/98d9902f-19b5-4d91-80eb-41eb71692509" />
+
+In our second match of the day, we did not have an Auto; we were red. When TeloOp started, we were stuck for a second because of a late reaction of the buzzer and late initialization of the code; we ended up spending a few seconds aligning ourselves, and we shot two ball came out and out of them wend into the blue team; we crashed into the (shooting object) and the wheel cover broke off; it had a crack; it broke pretty rough so we left it off, and the number plate fell off because we put it in incorrectly. We missed twenty-five percent of the shots because the ball kept on bouncing out. And when the (shooting object) tipped over, we went to the wrong side, and we managed to part at the end. And we won that match.
+
+<img width="240" height="320" alt="20261114_154535 Small" src="https://github.com/user-attachments/assets/ee40057e-7c70-45a4-ba50-fcf83ed472b6" />
+
+The broken part from match two of the day of the scrimmage.
+
+<img width="310" height="345" alt="Screen Shot 2026-12-26 at 5 54 45 PM" src="https://github.com/user-attachments/assets/2f497ca5-4b4a-4ab3-95ef-080bba9a137e" />
+
+In our third match of the day, we were on the red team; the robot died; then it started to reboot; then it connected, then disconnected, then connected. Then it started to become a cycle of the robot dying and rebooting, which happened around 10 times. We lost the match 20 red to 37 blue.
+
+<img width="350" height="218" alt="Screen Shot 2026-12-26 at 5 50 01 PM" src="https://github.com/user-attachments/assets/a0d3883f-9192-4084-b883-87aee71f5fc1" />
 
 
