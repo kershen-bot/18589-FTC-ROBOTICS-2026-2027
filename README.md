@@ -46,6 +46,9 @@ The first project that we made is the LED light from the default project and the
 
 # Artificial Intelligence Use In FTC
 
+Our team use AI for everything, and yet it does work; we learn from that, but it does not do everything. We use AI for 3D modelling, coding, and using the CNC machine.
+
+
 # First scrimmage (November 14, 2026)
 
 The first scrimmage (an informal practice match) we went to was on November 14, 2026, at Saint Patrick Secondary School. We went with Nebula (our first robot during robotics) with no auto in our matches, not even a basic one.
@@ -65,5 +68,7 @@ The broken part from match two of the day of the scrimmage.
 In our third match of the day, we were on the red team; the robot died; then it started to reboot; then it connected, then disconnected, then connected. Then it started to become a cycle of the robot dying and rebooting, which happened around 10 times. We lost the match 20 red to 37 blue.
 
 <img width="350" height="218" alt="Screen Shot 2026-12-26 at 5 50 01 PM" src="https://github.com/user-attachments/assets/a0d3883f-9192-4084-b883-87aee71f5fc1" />
+
+# L.A. Matheson Secondary School Qualifiers ()
 
 
