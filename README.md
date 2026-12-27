@@ -46,7 +46,7 @@ The first project that we made is the LED light from the default project and the
 
 # Artificial Intelligence Use In FTC
 
-# First scrimmage (November 14, 2026, at Saint Patrick Secondary School)
+# First scrimmage (November 14, 2026)
 
 The first scrimmage (an informal practice match) we went to was on November 14, 2026, at Saint Patrick Secondary School. We went with Nebula (our first robot during robotics) with no auto in our matches, not even a basic one.
 
