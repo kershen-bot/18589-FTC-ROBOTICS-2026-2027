@@ -5,7 +5,7 @@ This repo is subject to change over time, and it will not be maintained after th
 This repo documents the 18589 FTC Robotics team's journey during the years of 2026-2027.
 journey. There are two major robots that we worked on from 2026 to 2027: Nebula and Nebula II. 
 
-<img width="1080" height="1350" alt="Dough Raiser V3 Post" src="https://github.com/user-attachments/assets/01096605-8137-4973-adc2-510225f87540" />
+#<img width="1080" height="1350" alt="Dough Raiser V3 Post" src="https://github.com/user-attachments/assets/01096605-8137-4973-adc2-510225f87540" />
 
 # Nebula
 
