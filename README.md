@@ -6,6 +6,19 @@ This repo documents the 18589 FTC Robotics team's journey during the years of 20
 journey. There are two major robots that we worked on from 2026 to 2027: Nebula and Nebula II. 
 
 
+# Where to find things
+
+| Folder | What is inside |
+|---|---|
+| [Kershen Auto](Kershen%20Auto/) | Autonomous versions, with notes for each version |
+| [Daniel TeleOp](Daniel%20TeleOp/) | Driver code versions, with notes for each version |
+| [Other Java](Other%20Java/) | 3 more TeleOp programs |
+| [Blocks](Blocks/) | 28 Blocks programs, sorted by topic |
+| [Drive CR simulator](Drive%20CR%20simulator/) | The robot simulator |
+| [Documentation and Engineering Note Book](Documentation%26Engineering-Note-Book.md) | Build diary |
+
+The notes were written from the code itself on Thu, Dec 24, 2026. They say what each program is written to do, not how well it worked on the robot.
+
 # Nebula
 
 <img width="1600" height="1200" alt="Nebula" src="https://github.com/user-attachments/assets/e669a276-2ba3-40f0-b49a-9a35937f6c6d" />
