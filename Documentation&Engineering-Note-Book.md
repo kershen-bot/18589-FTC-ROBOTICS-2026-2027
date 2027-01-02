@@ -77,11 +77,15 @@ In the first PCB version we made, the trace was good, but when we drilled the ho
 
 
 
+
+
 # Links of use
 Adding Lubrication to the Carvera
 https://wiki.makera.com/en/carvera/maintenance/adding-lubrication
 How to set up and use the Carvera CNC with Fusion 360 
 https://www.youtube.com/watch?v=kDUTNGHICMQ
+https://docs.google.com/document/d/13oijGtwCcKX2nmT23UtzpN7k2jDLq3QmI9J8Nhmvb1I/edit?tab=t.0
+
 
 
 
