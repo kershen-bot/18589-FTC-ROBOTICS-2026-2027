@@ -12,12 +12,10 @@ journey. There are two major robots that we worked on from 2026 to 2027: Nebula 
 |---|---|
 | [Kershen Auto](Kershen%20Auto/) | Autonomous versions, with notes for each version |
 | [Daniel TeleOp](Daniel%20TeleOp/) | Driver code versions, with notes for each version |
-| [Other Java](Other%20Java/) | 3 more TeleOp programs |
-| [Blocks](Blocks/) | 28 Blocks programs, sorted by topic |
+| [Other Java](Other%20Java/) | 3+ more TeleOp programs |
+| [Blocks](Blocks/) | 28+ Blocks programs, sorted by topic |
 | [Drive CR simulator](Drive%20CR%20simulator/) | The robot simulator |
 | [Documentation and Engineering Note Book](Documentation%26Engineering-Note-Book.md) | Build diary |
-
-The notes were written from the code itself on Thu, Dec 24, 2026. They say what each program is written to do, not how well it worked on the robot.
 
 # Nebula
 
